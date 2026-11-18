@@ -8,7 +8,6 @@ from ..database import get_db
 from ..models.users import Medico
 from ..schemas.user import MedicoRegistro, MedicoRespuesta
 from ..core.security import hash_password
-
 from ..schemas.auth import InicioSesion, TokenRespuesta
 from ..core.security import verify_password, create_access_token
 
@@ -19,6 +18,7 @@ router = APIRouter(
 )
 
 
+# REGISTRAR MÉDICO
 @router.post(
     "/register",
     response_model=MedicoRespuesta,
@@ -55,15 +55,22 @@ def registrar_medico(
         db.commit()
         db.refresh(nuevo_medico)
 
+        # Devolver los datos del médico registrado
+        return nuevo_medico
+
     except IntegrityError:
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="No fue posible registrar el médico. Verifica que el correo no esté registrado."
         )
-        
-    
-@router.post("/login", response_model=TokenRespuesta)
+
+
+# INICIAR SESIÓN
+@router.post(
+    "/login",
+    response_model=TokenRespuesta
+)
 def iniciar_sesion(
     datos: InicioSesion,
     db: Session = Depends(get_db)
@@ -81,7 +88,7 @@ def iniciar_sesion(
         medico.contrasena_hash
     ):
         raise HTTPException(
-            status_code=401,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Correo electrónico o contraseña incorrectos"
         )
 
@@ -93,13 +100,15 @@ def iniciar_sesion(
         }
     )
 
+    # Devolver token y datos del médico
     return {
         "access_token": access_token,
         "token_type": "bearer",
-        "mensaje": "Inicio de sesión exitoso"
+        "mensaje": "Inicio de sesión exitoso",
+        "medico": {
+            "id_medico": medico.id_medico,
+            "nombres": medico.nombres,
+            "apellidos": medico.apellidos,
+            "correo": medico.correo
+        }
     }
-
-        
-        
-
-    return nuevo_medico

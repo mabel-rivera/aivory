@@ -1,0 +1,18 @@
+
+.dashboardContainer {
+    min-height: 100vh;
+    background-color: #F8FAF8;
+}
+
+.mainContent {
+    margin-left: 265px;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+@media (max-width: 768px) {
+    .mainContent {
+        margin-left: 225px;
+        padding: 20px;
+    }
+}

@@ -1,8 +1,22 @@
+
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
-from sqlalchemy import text
-from .database import engine
-from .routers.auth import router as auth_router
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
+
+from .database import engine
+
+# Importar los modelos para registrar sus clases en SQLAlchemy
+from .models.users import Medico
+from .models.owner import Owner
+from .models.pet import Pet
+
+# Importar los routers
+from .routers.auth import router as auth_router
+from .routers.pets_register import router as pets_router
+
 
 app = FastAPI(
     title="Aivory API",
@@ -10,6 +24,8 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
+# Configuración CORS para permitir la comunicación con React
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -21,9 +37,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Registrar rutas de autenticación
-app.include_router(auth_router)
 
+# Directorio donde se almacenarán las fotografías
+DIRECTORIO_UPLOADS = Path(__file__).resolve().parents[1] / "uploads"
+
+DIRECTORIO_UPLOADS.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+
+# Permitir consultar las fotografías desde el navegador
+app.mount(
+    "/uploads",
+    StaticFiles(directory=str(DIRECTORIO_UPLOADS)),
+    name="uploads"
+)
+
+
+# Registrar las rutas de autenticación y pacientes
+app.include_router(auth_router)
+app.include_router(pets_router)
+
+
+# Ruta principal
 @app.get("/")
 def inicio():
     return {
@@ -31,12 +68,15 @@ def inicio():
     }
 
 
+# Comprobar el estado del servidor
 @app.get("/estado")
 def estado():
     return {
         "estado": "Funcionando correctamente"
     }
-    
+
+
+# Comprobar la conexión con PostgreSQL
 @app.get("/db-check")
 def comprobar_conexion():
     try:

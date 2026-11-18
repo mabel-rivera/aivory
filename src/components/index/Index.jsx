@@ -61,6 +61,10 @@ const Index = () => {
             sessionStorage.setItem("aivory_token", data.access_token);
             sessionStorage.setItem("aivory_token_type", data.token_type);
 
+            // Guardar los datos del médico
+            sessionStorage.setItem("aivory_nombres", data.medico.nombres);
+            sessionStorage.setItem("aivory_apellidos", data.medico.apellidos);
+
             // Limpiar el formulario
             setFormData({
                 correo: "",

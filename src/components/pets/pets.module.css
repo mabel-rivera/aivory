@@ -1,0 +1,309 @@
+
+.pacientes {
+    width: 100%;
+    padding: 25px;
+}
+
+/* Contenedor superior */
+.topActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* Barra de búsqueda */
+.searchContainer {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    height: 48px;
+    background-color: #ffffff;
+    border: 1px solid #9BD2B0;
+    border-radius: 12px;
+    padding: 0 15px;
+    transition: all 0.2s ease;
+}
+
+.searchContainer:focus-within {
+    border-color: #72ad91;
+    box-shadow: 0 0 0 3px rgba(114, 173, 145, 0.15);
+}
+
+.searchIcon {
+    color: #79a58e;
+    font-size: 17px;
+    margin-right: 12px;
+}
+
+.searchInput {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #244B5A;
+    font-size: 15px;
+}
+
+.searchInput::placeholder {
+    color: #a0aaa5;
+}
+
+.clearButton {
+    border: none;
+    background: transparent;
+    color: #8b9991;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Botón nuevo paciente */
+.newPatientButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 48px;
+    padding: 0 22px;
+    background-color: #579d81;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.newPatientButton:hover {
+    background-color: #43866b;
+    box-shadow: 0 4px 10px rgba(87, 157, 129, 0.2);
+}
+
+.newPatientButton i {
+    font-size: 17px;
+}
+
+.tableHeader {
+    padding: 20px;
+    color: #244B5A;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Contenedor de la tabla */
+.tableContainer {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e3eee7;
+    border-radius: 16px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(36, 75, 90, 0.05);
+}
+
+/* Estado vacío */
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e3eee7;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(36, 75, 90, 0.04);
+}
+
+.emptyState > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background-color: #edf7f0;
+    color: #c0d1ca;
+    font-size: 38px;
+}
+
+.emptyState h5 {
+    margin-bottom: 10px;
+    color: #899b91;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.emptyState p {
+    max-width: 400px;
+    color: #899b91;
+    font-size: 14px;
+}
+
+/* Tabla de pacientes */
+.patientTable {
+    width: 100%;
+    min-width: 750px;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.patientTable thead {
+    background-color: #D1E7D8;
+}
+
+.patientTable th {
+    padding: 17px 20px;
+    color: #244B5A;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.patientTable td {
+    padding: 17px 20px;
+    color: #526a60;
+    font-size: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf2ee;
+    text-align: center;
+}
+
+.patientTable tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.patientTable tbody tr:hover {
+    background-color: #f8fbf9;
+}
+
+.patientTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.patientName {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #244B5A;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.petIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background-color: #edf7f0;
+    color: #579d81;
+    font-size: 17px;
+    overflow: hidden;
+}
+
+.petIcon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Botones de acciones de la tabla */
+.actionButtons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.actionButtons button {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 17px;
+}
+
+.viewButton {
+    color: #3996c5;
+}
+
+.viewButton:hover {
+    background-color: #e6f4fb;
+}
+
+.editButton {
+    color: #d49a32;
+}
+
+.editButton:hover {
+    background-color: #fff4df;
+}
+
+.deleteButton {
+    color: #dc5b5b;
+}
+
+.deleteButton:hover {
+    background-color: #fdeaea;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pacientes {
+        padding: 18px;
+    }
+
+    .tableHeader {
+        padding: 16px;
+    }
+
+    .emptyState {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .pacientes {
+        padding: 12px;
+    }
+
+    .topActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .searchContainer {
+        max-width: 100%;
+    }
+
+    .newPatientButton {
+        width: 100%;
+    }
+
+    .emptyState {
+        padding: 30px 15px;
+    }
+
+    .emptyState h5 {
+        font-size: 18px;
+    }
+}

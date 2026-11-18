@@ -7,7 +7,14 @@ class InicioSesion(BaseModel):
     contrasena: str
 
 
+class MedicoLogin(BaseModel):
+    nombres: str
+    apellidos: str
+    correo: EmailStr
+
+
 class TokenRespuesta(BaseModel):
     access_token: str
     token_type: str
     mensaje: str
+    medico: MedicoLogin

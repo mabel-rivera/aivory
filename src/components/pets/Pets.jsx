@@ -1,0 +1,293 @@
+
+import React, { useEffect, useState } from "react";
+import styles from "./pets.module.css";
+import RegisterPet from "./RegisterPet";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+// Adaptar la respuesta del backend a los campos que utiliza la tabla.
+const adaptarPaciente = (paciente) => ({
+    id: paciente.id_mascota,
+    nombre: paciente.nombre,
+    especie: paciente.especie,
+    raza: paciente.raza,
+    sexo: paciente.sexo,
+    fechaNacimiento: paciente.fecha_nacimiento,
+    peso: paciente.peso,
+    caracteristicas: paciente.caracteristicas,
+    fechaIngreso: paciente.fecha_ingreso,
+    imagen: paciente.imagen
+        ? `${API_URL}${paciente.imagen}`
+        : null,
+    propietario: paciente.propietario
+        ? `${paciente.propietario.nombres} ${paciente.propietario.apellidos}`.trim()
+        : "Sin propietario",
+    telefono: paciente.propietario?.telefono || "",
+    datosOriginales: paciente
+});
+
+const Pets = () => {
+    const [busqueda, setBusqueda] = useState("");
+    const [mostrarModal, setMostrarModal] = useState(false);
+    const [pacientes, setPacientes] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [pacienteSeleccionado, setPacienteSeleccionado] = useState(null);
+
+    // Consultar las mascotas registradas en la base de datos.
+    useEffect(() => {
+        const obtenerPacientes = async () => {
+            try {
+                const respuesta = await fetch(`${API_URL}/pets/`);
+
+                if (!respuesta.ok) {
+                    throw new Error("No fue posible obtener los pacientes.");
+                }
+
+                const datos = await respuesta.json();
+
+                setPacientes(datos.map(adaptarPaciente));
+            } catch (error) {
+                console.error("Error al cargar los pacientes:", error);
+                alert("No fue posible cargar los pacientes. Verifica la conexión con el servidor.");
+            } finally {
+                setCargando(false);
+            }
+        };
+
+        obtenerPacientes();
+    }, []);
+
+    // Recibir el registro que acaba de guardar el backend.
+    const registrarPaciente = (paciente) => {
+        const pacienteAdaptado = adaptarPaciente(paciente);
+
+        setPacientes((anteriores) => [
+            pacienteAdaptado,
+            ...anteriores
+        ]);
+
+        setMostrarModal(false);
+    };
+
+    
+    const actualizarPaciente = (pacienteActualizado) => {
+        const pacienteAdaptado = adaptarPaciente(pacienteActualizado);
+
+        setPacientes((anteriores) =>
+            anteriores.map((paciente) =>
+                String(paciente.id) === String(pacienteAdaptado.id)
+                    ? pacienteAdaptado
+                    : paciente
+            )
+        );
+
+        setPacienteSeleccionado(null);
+        setMostrarModal(false);
+    };
+
+
+    // Filtrar pacientes.
+    const pacientesFiltrados = pacientes.filter((paciente) =>
+        [
+            paciente.nombre,
+            paciente.propietario,
+            paciente.especie,
+            paciente.raza
+        ].some((dato) =>
+            String(dato || "").toLowerCase().includes(busqueda.toLowerCase())
+        )
+    );
+
+    return (
+        <div className={styles.pacientes}>
+
+            {/* Encabezado y búsqueda */}
+            <div className={styles.topActions}>
+
+                <div className={styles.searchContainer}>
+                    <i className={`bi bi-search ${styles.searchIcon}`}></i>
+
+                    <input
+                        type="text"
+                        className={styles.searchInput}
+                        placeholder="Buscar por nombre, propietario o identificación..."
+                        value={busqueda}
+                        onChange={(e) => setBusqueda(e.target.value)}
+                    />
+
+                    {busqueda && (
+                        <button
+                            type="button"
+                            className={styles.clearButton}
+                            onClick={() => setBusqueda("")}
+                            aria-label="Limpiar búsqueda"
+                        >
+                            <i className="bi bi-x-lg"></i>
+                        </button>
+                    )}
+                </div>
+
+                <button
+                    type="button"
+                    className={styles.newPatientButton}
+                    onClick={() => {
+                        setPacienteSeleccionado(null);
+                        setMostrarModal(true);
+                    }}
+                >
+                    <i className="bi bi-plus-lg"></i>
+                    Nuevo paciente
+                </button>
+
+            </div>
+
+            <div className={styles.tableHeader}>
+                <span>{pacientes.length} pacientes registrados</span>
+            </div>
+
+            {/* Tabla de pacientes */}
+            <div className={styles.tableContainer}>
+
+                {cargando ? (
+
+                    <div className={styles.emptyState}>
+                        <i className="bi bi-arrow-repeat"></i>
+                        <h5>Cargando pacientes...</h5>
+                        <p>Consultando los registros de la base de datos.</p>
+                    </div>
+
+                ) : pacientes.length === 0 ? (
+
+                    <div className={styles.emptyState}>
+                        <i className="bi bi-clipboard2-heart"></i>
+
+                        <h5>No hay pacientes registrados</h5>
+
+                        <p>
+                            Todavía no tienes pacientes registrados en el sistema.
+                        </p>
+                    </div>
+
+                ) : pacientesFiltrados.length === 0 ? (
+
+                    <div className={styles.emptyState}>
+                        <i className="bi bi-search"></i>
+
+                        <h5>No se encontraron pacientes</h5>
+
+                        <p>
+                            Intenta buscar con otro nombre o identificación.
+                        </p>
+                    </div>
+
+                ) : (
+
+                    <div className="table-responsive">
+                        <table className={`table align-middle ${styles.patientTable}`}>
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Especie</th>
+                                    <th>Raza</th>
+                                    <th>Sexo</th>
+                                    <th>Propietario</th>
+                                    <th>Teléfono</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {pacientesFiltrados.map((paciente) => (
+                                    <tr key={paciente.id}>
+                                        <td>
+                                            <div className={styles.patientName}>
+                                                <div className={styles.petIcon}>
+                                                    {paciente.imagen ? (
+                                                        <img
+                                                            src={paciente.imagen}
+                                                            alt={paciente.nombre}
+                                                        />
+                                                    ) : (
+                                                        <i className="bi bi-heart-fill"></i>
+                                                    )}
+                                                </div>
+
+                                                <strong>{paciente.nombre}</strong>
+                                            </div>
+                                        </td>
+
+                                        <td>{paciente.especie}</td>
+                                        <td>{paciente.raza || "No especificada"}</td>
+                                        <td>{paciente.sexo}</td>
+                                        <td>{paciente.propietario}</td>
+                                        <td>{paciente.telefono}</td>
+                                        {/* Acciones */}
+                                        <td>
+                                            <div className={styles.actionButtons}>
+
+                                                {/* Visualizar */}
+                                                <button
+                                                    type="button"
+                                                    className={styles.viewButton}
+                                                    title="Visualizar mascota"
+                                                    onClick={() => console.log("Visualizar:", paciente)}
+                                                >
+                                                    <i className="bi bi-eye"></i>
+                                                </button>
+
+                                                {/* Editar */}
+                                                <button
+                                                    type="button"
+                                                    className={styles.editButton}
+                                                    title="Editar mascota"
+                                                    onClick={() => {
+                                                        setPacienteSeleccionado(paciente.datosOriginales);
+                                                        setMostrarModal(true);
+                                                    }}
+                                                >
+                                                    <i className="bi bi-pencil-square"></i>
+                                                </button>
+
+                                                {/* Eliminar */}
+                                                <button
+                                                    type="button"
+                                                    className={styles.deleteButton}
+                                                    title="Eliminar mascota"
+                                                    onClick={() => console.log("Eliminar:", paciente)}
+                                                >
+                                                    <i className="bi bi-trash3"></i>
+                                                </button>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+            </div>
+
+            {/* Modal de registro */}
+            {mostrarModal && (
+                <RegisterPet
+                    cerrar={() => {
+                        setMostrarModal(false);
+                        setPacienteSeleccionado(null);
+                    }}
+                    registrar={
+                        pacienteSeleccionado
+                            ? actualizarPaciente
+                            : registrarPaciente
+                    }
+                    paciente={pacienteSeleccionado}
+                    modo={pacienteSeleccionado ? "editar" : "crear"}
+                />
+            )}
+
+        </div>
+    );
+};
+
+export default Pets;

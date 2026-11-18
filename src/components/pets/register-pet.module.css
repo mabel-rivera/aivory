@@ -1,0 +1,294 @@
+
+/* MODAL DE REGISTRO */
+
+.modalContent {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 90vh;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 25px !important;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(36, 75, 90, 0.15);
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 30px !important;
+    background-color: #EAF4EB;
+    border-bottom: 1px solid #e3eee7;
+    flex-shrink: 0;
+    gap: 20px;
+}
+
+.modalHeader h5 {
+    margin: 0;
+    color: #244B5A;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.modalHeader p {
+    margin: 5px 0 0;
+    color: #84958b;
+    font-size: 13px;
+}
+
+.headerText {
+    flex: 1;
+}
+
+.headerImageContainer {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.headerImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Formulario y desplazamiento */
+.modalForm {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.modalBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: 25px 26px;
+}
+
+/* Imagen de la mascota */
+.imageUploadContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 5px 0 30px;
+}
+
+.imageUpload {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 3px dashed #D1E7D8;
+    background-color: #f3faf6;
+    cursor: pointer;
+    overflow: visible;
+    transition: all 0.2s ease;
+}
+
+.imageUpload:hover {
+    border-color: #579d81;
+    background-color: #eaf5ee;
+    transform: scale(1.03);
+}
+
+.imagePlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #79a58e;
+    text-align: center;
+}
+
+.imagePlaceholder i {
+    font-size: 35px;
+}
+
+.imagePlaceholder span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.petImagePreview {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* Secciones del formulario */
+.formSection {
+    margin-bottom: 26px;
+    margin-left: 25px;
+    margin-right: 23px;
+}
+
+.formSection:last-child {
+    margin-bottom: 5px;
+}
+
+.formSection h6 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    color: #579B80;
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 1px solid #e8f0eb;
+}
+
+.formSection h6 i {
+    font-size: 17px;
+}
+
+.formSection label {
+    display: block;
+    margin-bottom: 7px;
+    color: #526a60;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.formSection input,
+.formSection select,
+.formSection textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    color: #244B5A;
+    border: 1px solid #dce9e0;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.formSection input::placeholder,
+.formSection textarea::placeholder {
+    color: #aab7af;
+}
+
+.formSection input:focus,
+.formSection select:focus,
+.formSection textarea:focus {
+    border-color: #72ad91;
+    box-shadow: 0 0 0 3px rgba(114, 173, 145, 0.13);
+}
+
+.formSection select {
+    cursor: pointer;
+}
+
+.formSection textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Botones del modal */
+.modalFooter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 26px;
+    background-color: #fafcfb;
+    border-top: 1px solid #eaf1ec;
+    flex-shrink: 0;
+}
+
+.cancelButton,
+.saveButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancelButton {
+    background-color: #ffffff;
+    color: #71877a;
+    border: 1px solid #dce9e0;
+}
+
+.cancelButton:hover {
+    background-color: #f0f5f1;
+    border-color: #b9d4c2;
+}
+
+.saveButton {
+    background-color: #579d81;
+    color: #ffffff;
+    border: 1px solid #579d81;
+}
+
+.saveButton:hover {
+    background-color: #43866b;
+    border-color: #43866b;
+    box-shadow: 0 3px 9px rgba(87, 157, 129, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modalHeader {
+        padding: 18px;
+    }
+
+    .modalBody {
+        padding: 20px 18px;
+    }
+
+    .modalFooter {
+        padding: 15px 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .modalContent {
+        max-height: 100vh;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .modalHeader h5 {
+        font-size: 17px;
+    }
+
+    .modalBody {
+        padding: 20px 16px;
+    }
+
+    .modalFooter {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancelButton,
+    .saveButton {
+        width: 100%;
+    }
+}
