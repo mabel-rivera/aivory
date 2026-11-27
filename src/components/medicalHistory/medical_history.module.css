@@ -1,0 +1,420 @@
+
+/* CONTENEDOR PRINCIPAL */
+
+.medicalHistoryContainer {
+    width: 100%;
+    height: calc(97vh - 125px);
+    min-height: 550px;
+    background: #f7faf7;
+}
+
+/* PANEL IZQUIERDO */
+
+.patientPanel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #83c4f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.patientPanelHeader {
+    padding: 17px 20px 12px;
+    flex-shrink: 0;
+}
+
+.patientPanelHeader h5 {
+    margin: 0 0 12px 4px;
+    color: #244B5A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* BUSCADOR */
+
+.searchContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    padding: 0 13px;
+    background: #ffffff;
+    border: 1px solid #83c4f5;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.searchContainer:focus-within {
+    border-color: #55aeea;
+    box-shadow: 0 0 0 3px rgba(28, 132, 201, 0.15);
+}
+
+.searchContainer > i {
+    color: #91aa9a;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.searchContainer input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    background: transparent;
+    color: #244B5A;
+    font-size: 14px;
+}
+
+.searchContainer input::placeholder {
+    color: #91aa9a;
+}
+
+.clearSearchButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #91aa9a;
+    cursor: pointer;
+}
+
+/* LISTA DE PACIENTES */
+
+.patientList {
+    flex: 1;
+    min-height: 0;
+    padding: 5px 0;
+    overflow-y: auto;
+}
+
+.patientList::-webkit-scrollbar {
+    width: 5px;
+}
+
+.patientList::-webkit-scrollbar-thumb {
+    background: #c0d5e4;
+    border-radius: 10px;
+}
+
+.patientItem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 65px;
+    padding: 10px 20px;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #DCECF9;
+    text-align: left;
+    cursor: pointer;
+}
+
+.patientItem:hover {
+    background-color: color-mix(in srgb, #DCECF9 80%, transparent);
+}
+
+.patientItemActive {
+    background-color: color-mix(in srgb, #DCECF9 80%, transparent);
+    padding-left: 17px;
+}
+
+.patientImage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+
+    overflow: hidden;
+    border-radius: 12px;
+
+    background: #edf6ef;
+    color: #83c4f5;
+}
+
+.patientImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.patientImage i {
+    font-size: 20px;
+}
+
+.patientInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.patientInfo strong {
+    color: #244B5A;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.patientInfo span,
+.patientInfo small {
+    color: #244B5A;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.patientInfo span,
+.patientInfo small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.patientArrow {
+    margin-left: auto;
+    color: #a5b8c5;
+    font-size: 13px;
+    opacity: 0;
+}
+
+.patientItemActive .patientArrow {
+    opacity: 1;
+}
+
+/* SIN RESULTADOS */
+
+.noPatients {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    color: #91a99a;
+    text-align: center;
+}
+
+.noPatients i {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.noPatients p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* PANEL DERECHO */
+
+.historyPanel {
+    min-width: 0;
+    min-height: 0;
+
+    background: #ffffff;
+    border: 1px solid #83c4f5;
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+/* ESTADO INICIAL */
+
+.emptyHistory {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    text-align: center;
+}
+
+.emptyIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 12px;
+    background: #f4f8f5;
+    border-radius: 18px;
+    color: #b3cee2;
+    font-size: 40px;
+}
+
+.emptyHistory h4 {
+    margin: 0 0 5px;
+    color: #6e8c96;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.emptyHistory p {
+    max-width: 300px;
+    margin: 0;
+    color: #a0afb3;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CONTENIDO DE LA HISTORIA CLÍNICA */
+
+.historyContent {
+    width: 100%;
+    height: 100%;
+    padding: 25px 28px;
+    overflow-y: auto;
+}
+
+.historyContent::-webkit-scrollbar {
+    width: 6px;
+}
+
+.historyContent::-webkit-scrollbar-thumb {
+    background: #d3e0e5;
+    border-radius: 10px;
+}
+
+/* ENCABEZADO DEL PACIENTE */
+
+.historyHeader {
+    display: flex;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e9eef0;
+}
+
+.historyPatientProfile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.historyPatientImage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+
+    overflow: hidden;
+    border-radius: 50px;
+
+    background: #edf6ef;
+    color: #83c4f5;
+    font-size: 35px;
+}
+
+.historyPatientImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.historyPatientProfile h3 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0 0 4px;
+    color: #244B5A;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.historyPatientProfile p {
+    margin: 8px 0 4px;
+    color: #6e8a9c;
+    font-size: 14px;
+}
+
+.patientInformation {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.patientOwner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.patientOwner i {
+    font-size: 25px;
+    color: #5DB1F6;
+}
+
+.patientOwnerInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.patientOwnerInfo strong {
+    font-size: 15px;
+    color: #244B5A;
+    font-weight: 600;
+}
+
+.patientOwnerInfo span {
+    font-size: 14px;
+    color: #789394;
+}
+
+/* SECCIONES */
+
+.consultationsSection {
+    margin-top: 15px;
+}
+
+.historyTabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.historyTab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 13px;
+    cursor: pointer;
+    color: #244B5A;
+    font-size: 15px;
+    font-weight: 500;
+    flex: 1;
+}
+
+.historyTab i {
+    font-size: 23px;
+}
+
+.activeTab {
+    background-color: color-mix(in srgb, #DCECF9 80%, transparent);
+}
+
+.historyTab:hover {
+    background-color: color-mix(in srgb, #DCECF9 80%, transparent);
+}

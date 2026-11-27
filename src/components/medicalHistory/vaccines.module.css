@@ -1,0 +1,46 @@
+
+.vaccinesSection {
+    width: 100%;
+    padding: 10px 5px;
+}
+
+.emptyVaccines {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+    text-align: center;
+    background-color: #FAFCFB;
+    border: 1px dashed #C9DDD2;
+    border-radius: 14px;
+}
+
+.emptyIcon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color-mix(in srgb, #E9E1F5 55%, transparent);
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.emptyIcon i {
+    font-size: 30px;
+    color: #a783d6;
+}
+
+.emptyVaccines h6 {
+    color: #244B5A;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.emptyVaccines p {
+    color: #899B94;
+    font-size: 13px;
+    margin: 0;
+}

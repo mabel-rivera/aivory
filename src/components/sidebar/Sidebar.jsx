@@ -14,8 +14,8 @@ const Sidebar = () => {
     const menuItems = [
         { name: "Inicio", path: "/home", icon: "bi-house-door" },
         { name: "Pacientes", path: "/pets", icon: "bi-heart-pulse" },
-        { name: "Historia clínica", path: "/medical-history", icon: "bi-clipboard2-pulse" },
-        { name: "Consultas", path: "/consultations", icon: "bi-activity" },
+        { name: "Historia clínica", path: "/medicalHistory", icon: "bi-clipboard2-pulse" },
+        { name: "Consultas", path: "/new_consultation", icon: "bi-activity" },
         { name: "Recetas", path: "/prescriptions", icon: "bi-file-earmark-medical" },
         { name: "Hospitalización", path: "/hospitalization", icon: "bi-hospital" },
         { name: "Alertas", path: "/alerts", icon: "bi-bell" }

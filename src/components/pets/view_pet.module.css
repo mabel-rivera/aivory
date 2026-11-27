@@ -1,0 +1,324 @@
+
+/*FONDO DEL MODAL*/
+
+.detailOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(24, 39, 34, 0.48);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.detailModal {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    min-height: 0;
+
+    background: #ffffff;
+    border-radius: 25px !important;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 45px rgba(20, 45, 34, 0.18);
+    animation: detailModalAppear 0.25s ease-out;
+}
+
+@keyframes detailModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ENCABEZADO*/
+
+.detailHeader {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #EAF4EB;
+    border-bottom: 1px solid #e3eee7;
+    padding-left: 30px !important;
+    flex-shrink: 0;
+}
+
+.detailHeaderText {
+    flex: 1;
+    min-width: 0;
+}
+
+.detailHeaderText h4 {
+    margin: 0;
+    color: #244B5A;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.detailHeaderText p {
+    margin: 5px 0 0;
+    color: #84958b;
+    font-size: 13px;
+}
+
+.headerImageContainer {
+    width: 400px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.headerImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* CUERPO DEL MODAL */
+
+.detailBody {
+    padding: 25px 30px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
+}
+
+.detailBody::-webkit-scrollbar {
+    width: 6px;
+}
+
+.detailBody::-webkit-scrollbar-track {
+    background: #f4f7f5;
+    border-radius: 10px;
+}
+
+.detailBody::-webkit-scrollbar-thumb {
+    background: #c7d9cd;
+    border-radius: 10px;
+}
+
+.detailBody::-webkit-scrollbar-thumb:hover {
+    background: #9dbba6;
+}
+
+/* SECCIONES*/
+
+.detailSection {
+    margin-bottom: 25px;
+}
+
+.detailSection:last-child {
+    margin-bottom: 0;
+}
+
+.detailSectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.detailSectionTitle i {
+    color: #4b9667;
+    font-size: 18px;
+}
+
+.detailSectionTitle h5 {
+    margin: 0;
+    color: #579B80;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* PERFIL DE LA MASCOTA */
+
+.detailPetProfile {
+    margin: 0 0 22px;
+    padding: 15px;
+
+    background: #f6faf7;
+    border: 1px solid #e5eee7;
+    border-radius: 13px;
+}
+
+.detailPetImage {
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #e4f0e7;
+    border-radius: 12px;
+
+    color: #70a783;
+    font-size: 32px;
+}
+
+.detailPetImage img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+.detailPetProfile h3 {
+    margin: 0 0 5px;
+    color: #244B5A;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.detailPetProfile h6 {
+    margin: 0 0 5px;
+    color: #395d6b;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.detailPetProfile span {
+    color: #789083;
+    font-size: 13px;
+}
+
+/* CAMPOS DE INFORMACIÓN */
+
+.detailField {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.detailField span {
+    color: #526a60;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.detailField strong {
+    color: #244B5A;
+    font-size: 14px;
+    font-weight: 500;
+    
+
+    overflow-wrap: anywhere;
+}
+
+/* CARACTERÍSTICAS */
+
+.detailCharacteristics {
+    margin-top: 20px;
+    padding: 14px 16px;
+
+    background: #f6faf7;
+    border: 1px solid #e5eee7;
+    border-radius: 11px;
+}
+
+.detailCharacteristics span {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #819489;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.detailCharacteristics p {
+    margin: 0;
+
+    color: #244B5A;
+    font-size: 13px;
+    line-height: 1.6;
+    
+    overflow-wrap: anywhere;
+}
+
+/*MENSAJE SIN PROPIETARIO */
+
+.detailNoOwner {
+    margin: 0;
+    padding: 15px;
+
+    background: #f8faf8;
+    border: 1px dashed #d5e2d8;
+    border-radius: 10px;
+
+    color: #829287;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* PIE DEL MODAL */
+
+.detailFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 16px 25px;
+
+    background: #f8faf8;
+    border-top: 1px solid #e7eee9;
+
+    flex-shrink: 0;
+}
+
+.detailFooter span {
+    color: #829287;
+    font-size: 12px;
+}
+
+.detailFooter span i {
+    margin-right: 5px;
+    color: #6a9d7b;
+}
+
+.detailFooter button {
+    padding: 9px 22px;
+
+    background: #4b9667;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.detailFooter button:hover {
+    background: #397d53;
+    box-shadow: 0 4px 10px rgba(57, 125, 83, 0.2);
+}

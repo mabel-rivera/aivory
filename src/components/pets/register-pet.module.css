@@ -11,6 +11,19 @@
     border-radius: 25px !important;
     overflow: hidden;
     box-shadow: 0 12px 40px rgba(36, 75, 90, 0.15);
+    animation: modalContentAppear 0.25s ease-out;
+}
+
+@keyframes modalContentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .modalHeader {
@@ -59,18 +72,33 @@
 
 /* Formulario y desplazamiento */
 .modalForm {
-    display: flex;
-    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
     flex: 1;
     min-height: 0;
-    overflow: hidden;
+}
+
+.modalForm::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modalForm::-webkit-scrollbar-track {
+    background: #f4f7f5;
+    border-radius: 10px;
+}
+
+.modalForm::-webkit-scrollbar-thumb {
+    background: #c7d9cd;
+    border-radius: 10px;
+}
+
+.modalForm::-webkit-scrollbar-thumb:hover {
+    background: #9dbba6;
 }
 
 .modalBody {
     flex: 1 1 auto;
     min-height: 0;
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
     padding: 25px 26px;
 }
 
@@ -204,6 +232,9 @@
 
 /* Botones del modal */
 .modalFooter {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: flex-end;

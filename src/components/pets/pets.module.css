@@ -68,7 +68,7 @@
     gap: 9px;
     height: 48px;
     padding: 0 22px;
-    background-color: #579d81;
+    background: linear-gradient(110deg, #579d81, #34c073);
     color: #ffffff;
     border: none;
     border-radius: 12px;
@@ -76,11 +76,10 @@
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 0.2s ease;
 }
 
 .newPatientButton:hover {
-    background-color: #43866b;
+    background: #579d81;
     box-shadow: 0 4px 10px rgba(87, 157, 129, 0.2);
 }
 

@@ -6,6 +6,8 @@ import Index from "./components/index/Index";
 import SignIn from "./components/signIn/Sign-In";
 import DashboardLayout from "./layouts/DashboardLayout";
 import Pets from "./components/pets/Pets";
+import MedicalHistory from "./components/medicalHistory/MedicalHistory";
+import NewConsultation from "./components/newConsultation/NewConsultation";
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
         <Route element={<DashboardLayout />}>
           <Route path="/home" element={<Home />} />
           <Route path="/pets" element={<Pets />} />
+          <Route path="/medicalHistory" element={<MedicalHistory />} />
+          <Route path="/new_consultation" element={<NewConsultation />} />
         </Route>
       </Routes>
     </Router>

@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "./pets.module.css";
 import RegisterPet from "./RegisterPet";
+import ViewPet from "./ViewPet";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -23,6 +24,10 @@ const adaptarPaciente = (paciente) => ({
         ? `${paciente.propietario.nombres} ${paciente.propietario.apellidos}`.trim()
         : "Sin propietario",
     telefono: paciente.propietario?.telefono || "",
+    // Datos completos del propietario para el modal de visualización.
+    datosPropietario: paciente.propietario || null,
+
+    // Conservar la respuesta original para el formulario de edición.
     datosOriginales: paciente
 });
 
@@ -32,6 +37,7 @@ const Pets = () => {
     const [pacientes, setPacientes] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [pacienteSeleccionado, setPacienteSeleccionado] = useState(null);
+    const [pacienteEditar, setPacienteEditar] = useState(null);
 
     // Consultar las mascotas registradas en la base de datos.
     useEffect(() => {
@@ -81,7 +87,7 @@ const Pets = () => {
             )
         );
 
-        setPacienteSeleccionado(null);
+        setPacienteEditar(null);
         setMostrarModal(false);
     };
 
@@ -110,7 +116,7 @@ const Pets = () => {
                     <input
                         type="text"
                         className={styles.searchInput}
-                        placeholder="Buscar por nombre, propietario o identificación..."
+                        placeholder="Buscar por paciente o propietario..."
                         value={busqueda}
                         onChange={(e) => setBusqueda(e.target.value)}
                     />
@@ -132,6 +138,7 @@ const Pets = () => {
                     className={styles.newPatientButton}
                     onClick={() => {
                         setPacienteSeleccionado(null);
+                        setPacienteEditar(null);
                         setMostrarModal(true);
                     }}
                 >
@@ -208,7 +215,7 @@ const Pets = () => {
                                                             alt={paciente.nombre}
                                                         />
                                                     ) : (
-                                                        <i className="bi bi-heart-fill"></i>
+                                                        <i className="bi bi-heart-pulse-fill"></i>
                                                     )}
                                                 </div>
 
@@ -230,7 +237,7 @@ const Pets = () => {
                                                     type="button"
                                                     className={styles.viewButton}
                                                     title="Visualizar mascota"
-                                                    onClick={() => console.log("Visualizar:", paciente)}
+                                                    onClick={() => setPacienteSeleccionado(paciente)}
                                                 >
                                                     <i className="bi bi-eye"></i>
                                                 </button>
@@ -241,7 +248,8 @@ const Pets = () => {
                                                     className={styles.editButton}
                                                     title="Editar mascota"
                                                     onClick={() => {
-                                                        setPacienteSeleccionado(paciente.datosOriginales);
+                                                        setPacienteSeleccionado(null);
+                                                        setPacienteEditar(paciente.datosOriginales);
                                                         setMostrarModal(true);
                                                     }}
                                                 >
@@ -274,15 +282,22 @@ const Pets = () => {
                 <RegisterPet
                     cerrar={() => {
                         setMostrarModal(false);
-                        setPacienteSeleccionado(null);
+                        setPacienteEditar(null);
                     }}
                     registrar={
-                        pacienteSeleccionado
+                        pacienteEditar
                             ? actualizarPaciente
                             : registrarPaciente
                     }
+                    paciente={pacienteEditar}
+                    modo={pacienteEditar ? "editar" : "crear"}
+                />
+            )}
+
+            {pacienteSeleccionado && (
+                <ViewPet
                     paciente={pacienteSeleccionado}
-                    modo={pacienteSeleccionado ? "editar" : "crear"}
+                    cerrar={() => setPacienteSeleccionado(null)}
                 />
             )}
 

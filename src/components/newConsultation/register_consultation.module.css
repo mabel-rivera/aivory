@@ -1,0 +1,424 @@
+
+/* FONDO DEL MODAL */
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25, 43, 60, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* VENTANA PRINCIPAL */
+
+.consultationModal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 675px;
+    max-height: 90vh;
+    background: #FFFFFF;
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(20, 45, 70, 0.2);
+}
+
+/* ENCABEZADO */
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 25px;
+    background: linear-gradient(110deg, #174F89, #286BB5);
+    color: #FFFFFF;
+}
+
+.modalTitle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.modalLogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 41px;
+    height: 41px;
+    background: #FFFFFF;
+    border-radius: 6px;
+    color: #286BB5;
+    font-size: 23px;
+}
+
+.modalTitle h4 {
+    margin: 0 0 3px;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.modalTitle p {
+    margin: 0;
+    color: #D8E9F8;
+    font-size: 12px;
+}
+
+.closeButton {
+    width: 35px;
+    height: 35px;
+    border: none;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* PROGRESO */
+
+.progressContainer {
+    padding: 0 25px 20px;
+    background: linear-gradient(110deg, #174F89, #286BB5);
+}
+
+.progressInfo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #D8E9F8;
+    font-size: 12px;
+}
+
+.progressBar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* SELECTOR DE PACIENTE */
+
+.patientSelector {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px 23px;
+    background: #EFF5FB;
+    border-bottom: 1px solid #D6E4F1;
+}
+
+.patientSelector label {
+    color: #203B56;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.patientSelector select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #C5D7E9;
+    border-radius: 13px;
+    background: #FFFFFF;
+    color: #315568;
+    font-size: 15px;
+    outline: none;
+}
+
+.patientSelector select:focus {
+    border-color: #4386C5;
+    box-shadow: 0 0 0 3px rgba(40, 107, 181, 0.12);
+}
+
+/* CONTENIDO */
+
+.modalBody {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 23px;
+    background: #FFFFFF;
+}
+
+.stepHeading {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 20px;
+}
+
+.stepNumber {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: #245FA5;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.stepCategory {
+    display: block;
+    margin: 5px 0 8px;
+    color: #286BB5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.stepHeading h5 {
+    color: #203B56;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 9px;
+}
+
+.stepHeading p {
+    color: #607D98;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* CAMPO DE TEXTO Y MICRÓFONO */
+
+.inputWithMic {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.inputWithMic textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 111px;
+    resize: vertical;
+    padding: 15px 18px;
+    border: 1px solid #C5D7E9;
+    border-radius: 15px;
+    outline: none;
+    background: #EFF5FB;
+    color: #244B6A;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.inputWithMic textarea::placeholder {
+    color: #849BB0;
+}
+
+.inputWithMic textarea:focus {
+    border-color: #4386C5;
+    box-shadow: 0 0 0 3px rgba(40, 107, 181, 0.1);
+}
+
+.microphoneButton {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 14px;
+    background: #245FA5;
+    color: #FFFFFF;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 3px 9px rgba(36, 95, 165, 0.2);
+}
+
+.microphoneButton:hover {
+    background: #174F89;
+}
+
+.listening {
+    background: #174F89;
+    animation: microphonePulse 1.5s infinite;
+}
+
+@keyframes microphonePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 107, 181, 0.35);
+    }
+
+    70% {
+        box-shadow: 0 0 0 13px rgba(40, 107, 181, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 107, 181, 0);
+    }
+}
+
+.voiceMessage {
+    margin: 9px 0 0;
+    color: #286BB5;
+    font-size: 12px;
+}
+
+/* RESUMEN */
+
+.summaryContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summaryIcon {
+    color: #286BB5;
+    font-size: 38px;
+    text-align: center;
+}
+
+.summaryContainer h5 {
+    color: #203B56;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+}
+
+.summaryContainer > p {
+    color: #718BA4;
+    font-size: 13px;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.summaryPatient {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #EFF5FB;
+    border-radius: 9px;
+    color: #315568;
+    font-size: 13px;
+}
+
+.summaryItem {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #D6E4F1;
+    border-radius: 10px;
+}
+
+.summaryItem strong {
+    color: #286BB5;
+    font-size: 12px;
+}
+
+.summaryItem p {
+    margin: 5px 0 0;
+    color: #607D98;
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+.summaryItem button {
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: #286BB5;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* PIE Y NAVEGACIÓN */
+
+.modalFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 23px;
+    background: #F7FAFD;
+    border-top: 1px solid #D6E4F1;
+}
+
+.previousButton,
+.continueButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 110px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.previousButton {
+    background: transparent;
+    color: #789BB9;
+}
+
+.previousButton:hover {
+    color: #245FA5;
+}
+
+.continueButton {
+    background: #286BB5;
+    color: #FFFFFF;
+}
+
+.continueButton:hover:not(:disabled) {
+    background: #205A9C;
+}
+
+.continueButton:disabled {
+    background: #D3E3F2;
+    color: #91AFCB;
+    cursor: not-allowed;
+}
+
+/* INDICADORES */
+
+.stepDots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.stepDots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #D5E4F2;
+}
+
+.stepDots .activeDot {
+    width: 25px;
+    border-radius: 10px;
+    background: #286BB5;
+}
+
+.stepDots .completedDot {
+    background: #75A8D7;
+}

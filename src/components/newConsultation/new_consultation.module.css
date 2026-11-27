@@ -1,0 +1,194 @@
+
+/* BUSCADOR */
+
+.searchContainer {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 49px;
+    padding: 0 10px;
+    background: #FFFFFF;
+    border: 1px solid #83c4f5;
+    border-radius: 13px;
+    gap: 10px;
+}
+
+.searchContainer:focus-within {
+    border-color: #55aeea;
+    box-shadow: 0 0 0 3px rgba(28, 132, 201, 0.15);
+}
+
+.searchContainer > i {
+    color: #91aa9a;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.searchContainer input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: #244B5A;
+    font-size: 14px;
+}
+
+.searchContainer input:focus {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.searchContainer input::placeholder {
+    color: #91aa9a;
+}
+
+/* BOTÓN NUEVA CONSULTA */
+
+.newConsultationButton {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 12px !important;
+    background: linear-gradient(110deg, #245FA5, #347DC0);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(36, 95, 165, 0.2);
+}
+
+.newConsultationButton:hover,
+.newConsultationButton:focus {
+    background: #205A9C;
+    color: #FFFFFF;
+}
+
+/* CONTENEDOR GENERAL */
+
+.consultationsContainer {
+    margin-top: 18px;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #D9E5EF;
+    border-radius: 15px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(36, 75, 90, 0.05);
+}
+
+/* ENCABEZADO FIJO */
+
+.consultationsCount {
+    flex-shrink: 0;
+    padding: 19px 23px;
+    background: #EFF5FB;
+    border-bottom: 1px solid #D9E5EF;
+    color: #245FA5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+/* SCROLL INTERNO */
+
+.consultationsScroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* PERSONALIZACIÓN DEL SCROLL */
+
+.consultationsScroll::-webkit-scrollbar {
+    width: 7px;
+}
+
+.consultationsScroll::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+.consultationsScroll::-webkit-scrollbar-thumb {
+    background: #B5CBE0;
+    border-radius: 10px;
+}
+
+.consultationsScroll::-webkit-scrollbar-thumb:hover {
+    background: #789DBF;
+}
+
+/* ELEMENTOS DEL LISTADO */
+
+.consultationItem {
+    min-height: 103px;
+    padding: 19px 27px;
+    border-color: #D9E5EF;
+    transition: background 0.2s ease;
+}
+
+.consultationItem:hover {
+    background: #F7FAFD;
+}
+
+/* INICIAL DE LA MASCOTA */
+
+.petInitial {
+    width: 48px;
+    height: 48px;
+    background: #245FA5;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* INFORMACIÓN */
+
+.consultationPet {
+    color: #527B9F;
+    font-size: 15px;
+}
+
+.consultationPet strong {
+    color: #183B5B;
+    font-weight: 700;
+}
+
+.consultationItem p {
+    color: #527B9F;
+    font-size: 13px;
+}
+
+.consultationDate {
+    color: #527B9F;
+    font-size: 12px;
+}
+
+/* SIN RESULTADOS */
+
+.emptyConsultations {
+    min-height: 250px;
+    padding: 35px 20px;
+    color: #527B9F;
+}
+
+.emptyConsultations > i {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.emptyConsultations h5 {
+    color: #244B6A;
+    font-size: 16px;
+}
+
+.emptyConsultations p {
+    color: #829BB1;
+    font-size: 13px;
+}
