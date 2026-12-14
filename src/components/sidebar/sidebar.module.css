@@ -1,19 +1,99 @@
 
+
+/* VERDE: Inicio y Pacientes */
+.greenTheme {
+    --primary: #397653;
+    --primary-dark: #326B4A;
+    --primary-light: #D1E7D8;
+    --primary-soft: #EAF4EB;
+    --primary-border: #D1E7D8;
+    --primary-text: #244B5A;
+    --primary-muted: #829487;
+    --background: #F7F9F6;
+    --sidebar-background: #EAF4EB;
+    --accent: #579B80;
+}
+
+/* AZUL: Historia clínica y Consultas */
+.blueTheme {
+    --primary: #3978A8;
+    --primary-dark: #28658F;
+    --primary-light: #DCEAF7;
+    --primary-soft: #EDF4FA;
+    --primary-border: #C9DDED;
+    --primary-text: #294B65;
+    --primary-muted: #8299AC;
+    --background: #F6F9FC;
+    --sidebar-background: #EDF4FA;
+    --accent: #6397BD;
+}
+
+/* MORADO: Recetas */
+.purpleTheme {
+    --primary: #8462A3;
+    --primary-dark: #704D91;
+    --primary-light: #E9DDF2;
+    --primary-soft: #F5EFF8;
+    --primary-border: #E2D2ED;
+    --primary-text: #514064;
+    --primary-muted: #A092AD;
+    --background: #FAF8FC;
+    --sidebar-background: #F5EFF8;
+    --accent: #A187BA;
+}
+
+/* BEIGE: Hospitalización y Alertas */
+.beigeTheme {
+    --primary: #A4865D;
+    --primary-dark: #8B704B;
+    --primary-light: #EFE5D5;
+    --primary-soft: #F7F1E8;
+    --primary-border: #E9DCC8;
+    --primary-text: #66543F;
+    --primary-muted: #A99A86;
+    --background: #FAF8F3;
+    --sidebar-background: #F7F1E8;
+    --accent: #B39A76;
+}
+
+
+/* CONTENEDOR GENERAL */
+
+.dashboardContainer {
+    min-height: 100vh;
+    background-color: var(--background);
+    transition: background-color 0.3s ease;
+}
+
+
+/* MENÚ LATERAL */
+
 .sidebar {
     position: fixed;
     top: 0;
     left: 0;
+
     width: 265px;
     height: 100vh;
-    background-color: #EAF4EB;
-    border-right: 1px solid #D1E7D8;
+
+    background-color: var(--sidebar-background);
+    border-right: 1px solid var(--primary-border);
+
     display: flex;
     flex-direction: column;
+
     padding: 25px 18px 15px;
+
     z-index: 1000;
     overflow-y: auto;
+
     box-shadow: 2px 0 9px rgba(72, 79, 74, 0.08);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
 }
+
 
 /* Logo */
 .logoContainer {
@@ -28,6 +108,7 @@
     object-fit: contain;
 }
 
+
 /* Menú */
 .menuContainer {
     margin-top: 20px;
@@ -38,7 +119,9 @@
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.1px;
-    color: #9BA99E;
+
+    color: var(--primary-muted);
+
     padding-left: 12px;
     margin-bottom: 15px;
 }
@@ -53,13 +136,19 @@
     display: flex;
     align-items: center;
     gap: 14px;
+
     min-height: 46px;
     padding: 0 13px;
+
     border-radius: 10px;
+
     text-decoration: none;
-    color: #244B5A;
+
+    color: var(--primary-text);
+
     font-size: 15px;
     font-weight: 500;
+
     transition: all 0.2s ease;
 }
 
@@ -70,29 +159,31 @@
 }
 
 .menuItem:hover {
-    background-color: #D1E7D8;
-    color: #326B4A;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
 }
 
 .menuItem.active {
-    background-color: #D1E7D8;
-    color: #326B4A;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
     font-weight: 700;
 }
 
 .menuItem.active i {
-    color: #397653;
+    color: var(--primary);
 }
 
-/* Parte inferior */
+
+/* PARTE INFERIOR DEL MENÚ*/
+
 .sidebarBottom {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-.textCard{
-    color: #b5d6c0;
+.textCard {
+    color: var(--accent);
     font-size: 12px;
     font-weight: 700;
     font-style: italic;
@@ -105,15 +196,21 @@
     display: flex;
     align-items: center;
     gap: 13px;
+
     border: none;
     background: transparent;
+
     padding: 12px;
+
     color: #A65B5B;
+
     font-size: 13px;
     font-weight: 600;
     text-align: left;
+
     border-radius: 9px;
     cursor: pointer;
+
     transition: background 0.2s ease;
 }
 
@@ -126,51 +223,56 @@
 }
 
 .sidebarFooter {
-    border-top: 1px solid #ccd4cd;
+    border-top: 1px solid var(--primary-border);
+
     margin-top: 12px;
     padding-top: 15px;
+
     text-align: center;
-    color: #A0ADA2;
+
+    color: var(--primary-muted);
     font-size: 10px;
 }
 
-/* Adaptación para pantallas pequeñas */
-@media (max-width: 768px) {
-    .sidebar {
-        width: 225px;
-    }
-}
 
-/* Contenedor general */
-.dashboardContainer {
-    min-height: 100vh;
-    background-color: #F7F9F6;
-}
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
 
-/* Contenedor del contenido y barra superior */
 .mainContainer {
     margin-left: 265px;
     min-height: 100vh;
 }
 
-/* Barra superior */
+
+/* =========================================
+   BARRA SUPERIOR
+========================================= */
+
 .topbar {
     height: 85px;
     width: 100%;
+
     padding: 0 30px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    background-color: #F7F9F6;
-    border-bottom: 1px solid #D1E7D8;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--primary-border);
+
     box-shadow: 0 3px 10px rgba(72, 79, 74, 0.07);
 
     position: sticky;
     top: 0;
     z-index: 900;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
 }
+
 
 /* Nombre de la sección */
 .pageInfo {
@@ -182,15 +284,19 @@
 .pageIcon {
     width: 43px;
     height: 43px;
+
     border-radius: 13px;
-    background-color: #EAF4EB;
-    color: #397653;
+
+    background-color: var(--primary-light);
+    color: var(--primary);
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     font-size: 25px;
+
+    transition: all 0.3s ease;
 }
 
 .pageText {
@@ -201,28 +307,41 @@
 
 .pageText h2 {
     margin: 0;
-    color: #244B5A;
+
+    color: var(--primary-text);
+
     font-size: 19px;
     font-weight: 700;
 }
 
 .pageText span {
-    color: #579B80;
+    color: var(--accent);
     font-size: 11px;
 }
 
-/* Perfil del médico */
+
+/* =========================================
+   PERFIL DEL MÉDICO
+========================================= */
+
 .profile {
     display: flex;
     align-items: center;
     gap: 10px;
+
     padding: 7px 14px;
+
     border-radius: 30px;
-    background-color: #EAF4EB;
+
+    background-color: var(--primary-soft);
+
     cursor: pointer;
+
+    transition: background-color 0.3s ease;
 }
+
 .profile:hover {
-    background-color: color-mix(in srgb, #F4EBDD 53%, transparent);
+    background-color: var(--primary-light);
 }
 
 .profileInfo {
@@ -233,20 +352,34 @@
 
 .profileInfo strong {
     font-size: 15px;
-    color: #244B5A;
+    color: var(--primary-text);
 }
 
 .profileInfo span {
     font-size: 12px;
-    color: #829487;
+    color: var(--primary-muted);
 }
 
-/* Contenido de las páginas */
+
+/* =========================================
+   CONTENIDO DE LAS PÁGINAS
+========================================= */
+
 .pageContent {
     padding: 30px;
 }
 
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 768px) {
+
+    .sidebar {
+        width: 225px;
+    }
+
     .mainContainer {
         margin-left: 225px;
     }

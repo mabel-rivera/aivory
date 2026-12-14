@@ -1,0 +1,236 @@
+
+/* =========================================
+   FORMULARIO
+========================================= */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.form h5 {
+    margin: 5px 0;
+    padding-bottom: 11px;
+    border-bottom: 2px solid #E3EDF7;
+    color: #245F9E;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label,
+.observationLabel {
+    color: #315568;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.field textarea,
+.system textarea {
+    width: 100%;
+    min-height: 75px;
+    padding: 12px 14px;
+    resize: vertical;
+    border: 1px solid #C9D9E8;
+    border-radius: 10px;
+    outline: none;
+    background: #F5F9FD;
+    color: #315568;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    transition: all 0.2s;
+}
+
+.field textarea::placeholder,
+.system textarea::placeholder {
+    color: #94A8BB;
+}
+
+.field textarea:focus,
+.system textarea:focus {
+    border-color: #4386C5;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(40, 107, 181, 0.1);
+}
+
+/* =========================================
+   AYUDA
+========================================= */
+
+.help {
+    margin: -8px 0 3px;
+    color: #849BB0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   SECCIÓN DE SISTEMAS
+========================================= */
+
+.system {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #D6E4F1;
+    border-radius: 13px;
+    background: #FAFCFE;
+}
+
+.system h6 {
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E3EDF7;
+    color: #245F9E;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* =========================================
+   PARTES DEL SISTEMA
+========================================= */
+
+.parts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.parts label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    padding: 9px 11px;
+    border: 1px solid #DCE7F1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #49677F;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.parts label:hover {
+    border-color: #4386C5;
+    background: #EFF5FB;
+}
+
+.parts input {
+    width: 16px;
+    height: 16px;
+    accent-color: #286BB5;
+    cursor: pointer;
+}
+
+/* =========================================
+   OBSERVACIONES
+========================================= */
+
+.observationLabel {
+    margin-top: 5px;
+}
+
+.system textarea {
+    min-height: 65px;
+}
+
+/* =========================================
+   DIVISOR
+========================================= */
+
+.form hr {
+    width: 100%;
+    margin: 5px 0;
+    border: 0;
+    border-top: 1px solid #DCE7F1;
+}
+
+
+/* NAVEGACIÓN DEL FORMULARIO */
+
+.formNavigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #DCE7F1;
+}
+
+.backButton,
+.nextButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.backButton {
+    border: 1px solid #C9D9E8;
+    background: #FFFFFF;
+    color: #49677F;
+}
+
+.backButton:hover {
+    border-color: #4386C5;
+    background: #EFF5FB;
+    color: #245FA5;
+}
+
+.nextButton {
+    border: none;
+    background: #286BB5;
+    color: #FFFFFF;
+}
+
+.nextButton:hover {
+    background: #174F89;
+}
+
+@media (max-width: 500px) {
+    .formNavigation {
+        flex-direction: column-reverse;
+    }
+
+    .formNavigation button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .parts {
+        grid-template-columns: 1fr;
+    }
+
+    .system {
+        padding: 13px;
+    }
+}

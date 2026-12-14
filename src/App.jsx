@@ -8,6 +8,7 @@ import DashboardLayout from "./layouts/DashboardLayout";
 import Pets from "./components/pets/Pets";
 import MedicalHistory from "./components/medicalHistory/MedicalHistory";
 import NewConsultation from "./components/newConsultation/NewConsultation";
+import Owners from "./components/pets/Owners";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           <Route path="/pets" element={<Pets />} />
           <Route path="/medicalHistory" element={<MedicalHistory />} />
           <Route path="/new_consultation" element={<NewConsultation />} />
+          <Route path="/owners" element={<Owners />} />
         </Route>
       </Routes>
     </Router>

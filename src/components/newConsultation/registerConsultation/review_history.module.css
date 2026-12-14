@@ -1,0 +1,194 @@
+
+/* =========================================
+   CONTENEDOR DE REVISIÓN
+========================================= */
+
+.review {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    width: 100%;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 0 18px;
+    text-align: center;
+}
+
+.heading i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 5px;
+    border-radius: 50%;
+    background: #E8F1FA;
+    color: #286BB5;
+    font-size: 30px;
+}
+
+.heading h4 {
+    margin: 0;
+    color: #203B56;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.heading p {
+    margin: 0;
+    color: #849BB0;
+    font-size: 13px;
+}
+
+/* =========================================
+   INFORMACIÓN DEL PACIENTE
+========================================= */
+
+.patient {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid #D6E4F1;
+    border-radius: 10px;
+    background: #EFF5FB;
+    color: #315568;
+    font-size: 14px;
+}
+
+.patient strong {
+    color: #245F9E;
+}
+
+/* =========================================
+   TÍTULOS DE SECCIÓN
+========================================= */
+
+.review h5 {
+    margin: 5px 0 -5px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E3EDF7;
+    color: #245F9E;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* =========================================
+   CAMPOS EDITABLES
+========================================= */
+
+.reviewField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid #DCE7F1;
+    border-radius: 10px;
+    background: #FAFCFE;
+}
+
+.reviewField label {
+    color: #315568;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.reviewField textarea {
+    width: 100%;
+    min-height: 65px;
+    padding: 11px 13px;
+    resize: vertical;
+    border: 1px solid #C9D9E8;
+    border-radius: 8px;
+    outline: none;
+    background: #FFFFFF;
+    color: #315568;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.reviewField textarea:focus {
+    border-color: #4386C5;
+    box-shadow: 0 0 0 3px rgba(40, 107, 181, 0.1);
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 18px;
+    border-top: 1px solid #DCE7F1;
+}
+
+.actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.actions button:first-child {
+    border: 1px solid #C9D9E8;
+    background: #FFFFFF;
+    color: #49677F;
+}
+
+.actions button:first-child:hover {
+    background: #EFF5FB;
+    border-color: #4386C5;
+}
+
+.actions button:last-child {
+    background: #286BB5;
+    color: #FFFFFF;
+    box-shadow: 0 3px 9px rgba(40, 107, 181, 0.15);
+}
+
+.actions button:last-child:hover {
+    background: #174F89;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+    .actions {
+        flex-direction: column-reverse;
+    }
+
+    .actions button {
+        width: 100%;
+    }
+
+    .patient {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

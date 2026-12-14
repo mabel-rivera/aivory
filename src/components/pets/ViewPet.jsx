@@ -48,10 +48,11 @@ const ViewPet = ({ paciente, cerrar }) => {
                         <h4>Información del paciente</h4>
                         <p>Consulta los datos registrados de tu mascota</p>
                     </div>
+
                     <div className={styles.headerImageContainer}>
                         <img
                             src="/images/perro_y_gato.png"
-                            alt="imagen"
+                            alt="Imagen de mascotas"
                             className={styles.headerImage}
                         />
                     </div>
@@ -88,6 +89,7 @@ const ViewPet = ({ paciente, cerrar }) => {
                             <div className="col">
                                 <h3>{paciente.nombre}</h3>
                                 <h6>{paciente.raza || "No especificada"}</h6>
+
                                 <div className="d-flex align-items-center gap-2">
                                     <span>
                                         {paciente.especie || "Especie no registrada"}
@@ -105,7 +107,9 @@ const ViewPet = ({ paciente, cerrar }) => {
                             <div className="col-12 col-sm-6">
                                 <div className={styles.detailField}>
                                     <span>Fecha de nacimiento</span>
-                                    <strong>{formatearFecha(paciente.fechaNacimiento)}</strong>
+                                    <strong>
+                                        {formatearFecha(paciente.fechaNacimiento)}
+                                    </strong>
                                 </div>
                             </div>
 
@@ -125,13 +129,15 @@ const ViewPet = ({ paciente, cerrar }) => {
                             <div className="col-12 col-sm-6">
                                 <div className={styles.detailField}>
                                     <span>Fecha de ingreso</span>
-                                    <strong>{formatearFecha(paciente.fechaIngreso)}</strong>
+                                    <strong>
+                                        {formatearFecha(paciente.fechaIngreso)}
+                                    </strong>
                                 </div>
                             </div>
 
                             <div className="col-12 col-sm-6">
                                 <div className={styles.detailField}>
-                                    <span>Identificación</span>
+                                    <span>Identificación del paciente</span>
                                     <strong>#{paciente.id}</strong>
                                 </div>
                             </div>
@@ -155,40 +161,77 @@ const ViewPet = ({ paciente, cerrar }) => {
 
                         {propietario ? (
                             <div className="row g-3">
+
+                                {/* Tipo de identificación */}
+                                <div className="col-12 col-sm-6">
+                                    <div className={styles.detailField}>
+                                        <span>Tipo de identificación</span>
+                                        <strong>
+                                            {propietario.tipo_identificacion || "No registrado"}
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                {/* Número de identificación */}
+                                <div className="col-12 col-sm-6">
+                                    <div className={styles.detailField}>
+                                        <span>Número de identificación</span>
+                                        <strong>
+                                            {propietario.numero_identificacion || "No registrado"}
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                {/* Nombres */}
                                 <div className="col-12 col-sm-6">
                                     <div className={styles.detailField}>
                                         <span>Nombres</span>
-                                        <strong>{propietario.nombres || "No registrados"}</strong>
+                                        <strong>
+                                            {propietario.nombres || "No registrados"}
+                                        </strong>
                                     </div>
                                 </div>
 
+                                {/* Apellidos */}
                                 <div className="col-12 col-sm-6">
                                     <div className={styles.detailField}>
                                         <span>Apellidos</span>
-                                        <strong>{propietario.apellidos || "No registrados"}</strong>
+                                        <strong>
+                                            {propietario.apellidos || "No registrados"}
+                                        </strong>
                                     </div>
                                 </div>
 
+                                {/* Teléfono */}
                                 <div className="col-12 col-sm-6">
                                     <div className={styles.detailField}>
                                         <span>Teléfono</span>
-                                        <strong>{propietario.telefono || "No registrado"}</strong>
+                                        <strong>
+                                            {propietario.telefono || "No registrado"}
+                                        </strong>
                                     </div>
                                 </div>
 
+                                {/* Profesión */}
                                 <div className="col-12 col-sm-6">
                                     <div className={styles.detailField}>
                                         <span>Profesión</span>
-                                        <strong>{propietario.profesion || "No especificada"}</strong>
+                                        <strong>
+                                            {propietario.profesion || "No especificada"}
+                                        </strong>
                                     </div>
                                 </div>
 
+                                {/* Dirección */}
                                 <div className="col-12">
                                     <div className={styles.detailField}>
                                         <span>Dirección</span>
-                                        <strong>{propietario.direccion || "No registrada"}</strong>
+                                        <strong>
+                                            {propietario.direccion || "No registrada"}
+                                        </strong>
                                     </div>
                                 </div>
+
                             </div>
                         ) : (
                             <p className={styles.detailNoOwner}>

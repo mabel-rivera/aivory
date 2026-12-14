@@ -79,13 +79,13 @@ const Home = () => {
 
                             <div className={styles.statInfo}>
                                 <span className={styles.statTitle}>
-                                    Pacientes registrados
+                                    Pacientes hospitalizados 
                                 </span>
                                 <strong className={styles.statValue}>
                                     {estadisticas.pacientes}
                                 </strong>
                                 <span className={styles.statDescription}>
-                                    Total en sistema
+                                    Actualmente
                                 </span>
                             </div>
                         </div>
@@ -100,7 +100,7 @@ const Home = () => {
 
                             <div className={styles.statInfo}>
                                 <span className={styles.statTitle}>
-                                    Consultas del mes
+                                    Consultas de hoy
                                 </span>
                                 <strong className={styles.statValue}>
                                     {estadisticas.consultas}
@@ -121,7 +121,7 @@ const Home = () => {
 
                             <div className={styles.statInfo}>
                                 <span className={styles.statTitle}>
-                                    Recetas emitidas
+                                    Alertas pedientes 
                                 </span>
                                 <strong className={styles.statValue}>
                                     {estadisticas.recetas}

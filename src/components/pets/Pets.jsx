@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import styles from "./pets.module.css";
 import RegisterPet from "./RegisterPet";
 import ViewPet from "./ViewPet";
+import { Link } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -38,6 +39,7 @@ const Pets = () => {
     const [cargando, setCargando] = useState(true);
     const [pacienteSeleccionado, setPacienteSeleccionado] = useState(null);
     const [pacienteEditar, setPacienteEditar] = useState(null);
+    const [filtroEspecie, setFiltroEspecie] = useState("Todas");
 
     // Consultar las mascotas registradas en la base de datos.
     useEffect(() => {
@@ -93,16 +95,27 @@ const Pets = () => {
 
 
     // Filtrar pacientes.
-    const pacientesFiltrados = pacientes.filter((paciente) =>
-        [
+    const pacientesFiltrados = pacientes.filter((paciente) => {
+
+        const texto = busqueda.toLowerCase().trim();
+
+        const coincideBusqueda = [
             paciente.nombre,
             paciente.propietario,
             paciente.especie,
-            paciente.raza
+            paciente.raza,
+            paciente.telefono,
+            paciente.datosPropietario?.numero_identificacion
         ].some((dato) =>
-            String(dato || "").toLowerCase().includes(busqueda.toLowerCase())
-        )
-    );
+            String(dato || "").toLowerCase().includes(texto)
+        );
+
+        const coincideEspecie =
+            filtroEspecie === "Todas" ||
+            paciente.especie?.toLowerCase() === filtroEspecie.toLowerCase();
+
+        return coincideBusqueda && coincideEspecie;
+    });
 
     return (
         <div className={styles.pacientes}>
@@ -132,19 +145,47 @@ const Pets = () => {
                         </button>
                     )}
                 </div>
+                {/* Filtro por especie */}
+                <div className={styles.speciesFilter}>
+                    <i className={`bi bi-funnel ${styles.filterIcon}`}></i>
 
-                <button
-                    type="button"
-                    className={styles.newPatientButton}
-                    onClick={() => {
-                        setPacienteSeleccionado(null);
-                        setPacienteEditar(null);
-                        setMostrarModal(true);
-                    }}
-                >
-                    <i className="bi bi-plus-lg"></i>
-                    Nuevo paciente
-                </button>
+                    <select
+                        value={filtroEspecie}
+                        onChange={(e) => setFiltroEspecie(e.target.value)}
+                        className={styles.speciesSelect}
+                        aria-label="Filtrar pacientes por especie"
+                    >
+                        <option value="Todas">Todas las especies</option>
+                        <option value="Canino">Caninos</option>
+                        <option value="Felino">Felinos</option>
+                        <option value="Conejo">Conejos</option>
+                        <option value="Ave">Aves</option>
+                        <option value="Otro">Otros</option>
+                    </select>
+                </div>
+
+                <div className={styles.topButtons}>
+                    <Link
+                        to="/owners"
+                        className={styles.ownersButton}
+                    >
+                        <i className="bi bi-people"></i>
+                        Propietarios
+                    </Link>
+
+                    <button
+                        type="button"
+                        className={styles.newPatientButton}
+                        onClick={() => {
+                            setPacienteSeleccionado(null);
+                            setPacienteEditar(null);
+                            setMostrarModal(true);
+                        }}
+                    >
+                        <i className="bi bi-plus-lg"></i>
+                        Nuevo paciente
+                    </button>
+                </div>
 
             </div>
 
@@ -254,16 +295,6 @@ const Pets = () => {
                                                     }}
                                                 >
                                                     <i className="bi bi-pencil-square"></i>
-                                                </button>
-
-                                                {/* Eliminar */}
-                                                <button
-                                                    type="button"
-                                                    className={styles.deleteButton}
-                                                    title="Eliminar mascota"
-                                                    onClick={() => console.log("Eliminar:", paciente)}
-                                                >
-                                                    <i className="bi bi-trash3"></i>
                                                 </button>
 
                                             </div>

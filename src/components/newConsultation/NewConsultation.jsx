@@ -1,7 +1,9 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./new_consultation.module.css";
-import RegisterConsultation from "./RegisterConsultation";
+import RegisterConsultation from "./registerConsultation/RegisterConsultation";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const consultasEjemplo = [
     {
@@ -24,26 +26,55 @@ const consultasEjemplo = [
         raza: "Bulldog Francés",
         motivo: "Revisión dermatológica",
         fecha: "2024-05-25"
-    },
-    {
-        id: 4,
-        mascota: "Max",
-        raza: "Golden Retriever",
-        motivo: "Control de peso",
-        fecha: "2024-04-10"
-    },
-    {
-        id: 5,
-        mascota: "Milo",
-        raza: "Beagle",
-        motivo: "Vómitos y apatía",
-        fecha: "2024-04-18"
     }
 ];
 
 const NewConsultation = () => {
     const [busqueda, setBusqueda] = useState("");
     const [modalAbierto, setModalAbierto] = useState(false);
+
+    // Pacientes reales obtenidos desde FastAPI
+    const [pacientes, setPacientes] = useState([]);
+    const [cargandoPacientes, setCargandoPacientes] = useState(false);
+    const [errorPacientes, setErrorPacientes] = useState("");
+
+    // Consultar pacientes al cargar la pantalla
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const cargarPacientes = async () => {
+            try {
+                setCargandoPacientes(true);
+                setErrorPacientes("");
+
+                const respuesta = await fetch(`${API_URL}/pets/`, {
+                    signal: controller.signal
+                });
+
+                if (!respuesta.ok) {
+                    throw new Error("No fue posible obtener los pacientes.");
+                }
+
+                const datos = await respuesta.json();
+
+                setPacientes(Array.isArray(datos) ? datos : []);
+
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    console.error("Error al cargar pacientes:", error);
+                    setErrorPacientes(error.message);
+                }
+            } finally {
+                if (!controller.signal.aborted) {
+                    setCargandoPacientes(false);
+                }
+            }
+        };
+
+        cargarPacientes();
+
+        return () => controller.abort();
+    }, []);
 
     const consultasFiltradas = consultasEjemplo.filter((consulta) =>
         `${consulta.mascota} ${consulta.raza} ${consulta.motivo}`
@@ -63,7 +94,7 @@ const NewConsultation = () => {
 
                     <input
                         type="text"
-                        placeholder="Buscar consultas por nombre paciente o propietario..."
+                        placeholder="Buscar consultas por nombre de paciente o propietario..."
                         value={busqueda}
                         onChange={(e) => setBusqueda(e.target.value)}
                     />
@@ -81,15 +112,26 @@ const NewConsultation = () => {
 
             </div>
 
+            {/* MENSAJES DE ESTADO */}
+            {cargandoPacientes && (
+                <p className="mt-2 small text-secondary">
+                    Cargando pacientes...
+                </p>
+            )}
+
+            {errorPacientes && (
+                <p className="mt-2 small text-danger">
+                    {errorPacientes}
+                </p>
+            )}
+
             {/* LISTADO GENERAL */}
             <div className={`${styles.consultationsContainer} card`}>
 
-                {/* ENCABEZADO FIJO */}
                 <div className={`${styles.consultationsCount} card-header`}>
                     {consultasFiltradas.length} CONSULTAS
                 </div>
 
-                {/* CONTENEDOR CON SCROLL */}
                 <div className={styles.consultationsScroll}>
 
                     {consultasFiltradas.length > 0 ? (
@@ -102,12 +144,10 @@ const NewConsultation = () => {
                                     key={consulta.id}
                                 >
 
-                                    {/* INICIAL DE LA MASCOTA */}
                                     <div className={`${styles.petInitial} rounded-circle d-flex align-items-center justify-content-center flex-shrink-0`}>
                                         {consulta.mascota.charAt(0)}
                                     </div>
 
-                                    {/* INFORMACIÓN DE LA CONSULTA */}
                                     <div className="d-flex flex-column">
 
                                         <div className={styles.consultationPet}>
@@ -135,22 +175,20 @@ const NewConsultation = () => {
 
                         <div className={`${styles.emptyConsultations} d-flex flex-column align-items-center justify-content-center text-center`}>
                             <i className="bi bi-clipboard2-search"></i>
-
                             <h5>No se encontraron consultas</h5>
-
                             <p>Intenta realizar otra búsqueda.</p>
                         </div>
 
                     )}
 
                 </div>
-
             </div>
 
             {/* MODAL DE REGISTRO */}
             <RegisterConsultation
                 abierto={modalAbierto}
                 onCerrar={() => setModalAbierto(false)}
+                pacientes={pacientes}
             />
 
         </div>

@@ -256,14 +256,6 @@
     background-color: #fff4df;
 }
 
-.deleteButton {
-    color: #dc5b5b;
-}
-
-.deleteButton:hover {
-    background-color: #fdeaea;
-}
-
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -304,5 +296,96 @@
 
     .emptyState h5 {
         font-size: 18px;
+    }
+}
+
+/* Contenedor de los botones superiores */
+.topButtons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Botón propietarios */
+.ownersButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 48px;
+    padding: 0 20px;
+    background-color: #edf7f0;
+    color: #438363;
+    border: 1px solid #9BD2B0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.ownersButton:hover {
+    background-color: #dcefe2;
+    border-color: #72ad91;
+    color: #326e50;
+    box-shadow: 0 4px 10px rgba(87, 157, 129, 0.12);
+}
+
+.ownersButton i {
+    font-size: 17px;
+}
+
+/* Responsive de los botones */
+@media (max-width: 576px) {
+    .topButtons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .ownersButton,
+    .newPatientButton {
+        width: 100%;
+    }
+}
+
+/* Filtro por especie */
+.speciesFilter {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 48px;
+    min-width: 175px;
+    padding: 0 12px;
+    background-color: #ffffff;
+    border: 1px solid #9BD2B0;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.speciesFilter:focus-within {
+    border-color: #72ad91;
+    box-shadow: 0 0 0 3px rgba(114, 173, 145, 0.15);
+}
+
+.filterIcon {
+    color: #79a58e;
+    font-size: 17px;
+}
+
+.speciesSelect {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #526a60;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+@media (max-width: 576px) {
+    .speciesFilter {
+        width: 100%;
     }
 }

@@ -4,6 +4,7 @@ import styles from "./register-pet.module.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
+
 const crearFormularioInicial = () => ({
     nombre: "",
     especie: "",
@@ -12,11 +13,16 @@ const crearFormularioInicial = () => ({
     fechaNacimiento: "",
     peso: "",
     caracteristicas: "",
+
+    tipo_identificacion: "",
+    numero_identificacion: "",
+
     nombres: "",
     apellido: "",
     direccion: "",
     telefono: "",
     profesion: "",
+
     fechaIngreso: new Date().toLocaleDateString("en-CA")
 });
 
@@ -28,6 +34,9 @@ const RegisterPet = ({ cerrar,
     const [imagenMascota, setImagenMascota] = useState(null);
     const [archivoImagen, setArchivoImagen] = useState(null);
     const [guardando, setGuardando] = useState(false);
+    const [buscandoPropietario, setBuscandoPropietario] = useState(false);
+    const [estadoPropietario, setEstadoPropietario] = useState("");
+    const [tipoEstadoPropietario, setTipoEstadoPropietario] = useState("");
 
     // Liberar las URL temporales de las imágenes.
     useEffect(() => {
@@ -56,6 +65,16 @@ useEffect(() => {
 
             peso: paciente.peso ?? "",
             caracteristicas: paciente.caracteristicas || "",
+
+            tipo_identificacion:
+                propietario && typeof propietario === "object"
+                    ? propietario.tipo_identificacion || ""
+                    : paciente.tipo_identificacion || "",
+
+            numero_identificacion:
+                propietario && typeof propietario === "object"
+                    ? propietario.numero_identificacion || ""
+                    : paciente.numero_identificacion || "",
 
             nombres:
                 propietario && typeof propietario === "object"
@@ -115,6 +134,103 @@ useEffect(() => {
         }));
     };
 
+        // Limpiar los datos del propietario sin borrar su identificación.
+    const limpiarDatosPropietario = () => {
+        setNuevo((anterior) => ({
+            ...anterior,
+            nombres: "",
+            apellido: "",
+            direccion: "",
+            telefono: "",
+            profesion: ""
+        }));
+    };
+
+    // Buscar propietario por número de identificación.
+    const buscarPropietario = async () => {
+        const numero = nuevo.numero_identificacion.trim();
+
+        if (!numero) {
+            setEstadoPropietario("Ingresa un número de identificación para buscar.");
+            setTipoEstadoPropietario("error");
+            return;
+        }
+
+        try {
+            setBuscandoPropietario(true);
+            setEstadoPropietario("");
+
+            const respuesta = await fetch(
+                `${API_URL}/owners/${encodeURIComponent(numero)}`
+            );
+
+            if (respuesta.status === 404) {
+                limpiarDatosPropietario();
+
+                setEstadoPropietario(
+                    "No encontramos este propietario. Puedes registrar sus datos."
+                );
+                setTipoEstadoPropietario("nuevo");
+
+                return;
+            }
+
+            if (!respuesta.ok) {
+                throw new Error("No fue posible consultar el propietario.");
+            }
+
+            const propietario = await respuesta.json();
+
+            // Completar automáticamente los datos encontrados.
+            setNuevo((anterior) => ({
+                ...anterior,
+                tipo_identificacion: propietario.tipo_identificacion || "",
+                numero_identificacion: propietario.numero_identificacion || numero,
+                nombres: propietario.nombres || "",
+                apellido: propietario.apellidos || "",
+                direccion: propietario.direccion || "",
+                telefono: propietario.telefono || "",
+                profesion: propietario.profesion || ""
+            }));
+
+            setEstadoPropietario(
+                `Propietario encontrado: ${propietario.nombres} ${propietario.apellidos}. Sus datos se han completado.`
+            );
+
+            setTipoEstadoPropietario("encontrado");
+
+        } catch (error) {
+            console.error("Error al buscar propietario:", error);
+
+            setEstadoPropietario(
+                "Ocurrió un error al consultar el propietario. Intenta nuevamente."
+            );
+
+            setTipoEstadoPropietario("error");
+
+        } finally {
+            setBuscandoPropietario(false);
+        }
+    };
+
+    // Cuando cambia el documento, se invalida el resultado de la búsqueda anterior.
+    const manejarCambioIdentificacion = (e) => {
+        const valor = e.target.value;
+
+        setNuevo((anterior) => ({
+            ...anterior,
+            numero_identificacion: valor,
+            nombres: "",
+            apellido: "",
+            direccion: "",
+            telefono: "",
+            profesion: ""
+        }));
+
+        setEstadoPropietario("");
+        setTipoEstadoPropietario("");
+    };
+
     // Seleccionar la fotografía de la mascota.
     const manejarImagen = (e) => {
         const archivo = e.target.files[0];
@@ -149,6 +265,15 @@ const manejarRegistro = async (e) => {
     try {
         const datosFormulario = new FormData();
 
+        datosFormulario.append(
+            "tipo_identificacion",
+            nuevo.tipo_identificacion
+        );
+
+        datosFormulario.append(
+            "numero_identificacion",
+            nuevo.numero_identificacion.trim()
+        );
         datosFormulario.append("nombre", nuevo.nombre.trim());
         datosFormulario.append("especie", nuevo.especie);
         datosFormulario.append("raza", nuevo.raza.trim());
@@ -352,6 +477,7 @@ const manejarRegistro = async (e) => {
                                                 <option value="">Seleccionar especie</option>
                                                 <option value="Canino">🐕 Canino</option>
                                                 <option value="Felino">🐈‍⬛ Felino</option>
+                                                <option value="Felino">🐇 Conejo</option>
                                                 <option value="Ave">🦜 Ave</option>
                                                 <option value="Otro">Otro</option>
                                             </select>
@@ -445,6 +571,88 @@ const manejarRegistro = async (e) => {
                                     </h6>
 
                                     <div className="row g-3">
+                                        
+                                        <div className="col-md-6">
+                                            <label className="form-label">
+                                                Tipo de identificación
+                                            </label>
+
+                                            <select
+                                                name="tipo_identificacion"
+                                                className="form-select"
+                                                value={nuevo.tipo_identificacion}
+                                                onChange={manejarCambio}
+                                                required
+                                            >
+                                                <option value="">Seleccionar tipo</option>
+                                                <option value="CC">Tarjeta de identidad</option>
+                                                <option value="CC">Cédula de ciudadanía</option>
+                                                <option value="CE">Cédula de extranjería</option>
+                                                <option value="Otro">Otro</option>
+                                            </select>
+                                        </div>
+
+                                        <div className="col-md-6">
+                                            <label className="form-label">
+                                                Número de identificación
+                                            </label>
+
+                                            <div className="input-group">
+                                                <input
+                                                    type="text"
+                                                    name="numero_identificacion"
+                                                    className="form-control"
+                                                    placeholder="Ingrese el número de identificación"
+                                                    value={nuevo.numero_identificacion}
+                                                    onChange={manejarCambioIdentificacion}
+                                                    required
+                                                />
+
+                                                {modo === "crear" && (
+                                                    <button
+                                                        type="button"
+                                                        className={styles.searchOwnerButton}
+                                                        onClick={buscarPropietario}
+                                                        disabled={buscandoPropietario}
+                                                        title="Buscar propietario"
+                                                    >
+                                                        {buscandoPropietario ? (
+                                                            <span className="spinner-border spinner-border-sm"></span>
+                                                        ) : (
+                                                            <>
+                                                                <i className="bi bi-search"></i>
+                                                                Buscar
+                                                            </>
+                                                        )}
+                                                    </button>
+                                                )}
+                                            </div>
+
+                                            {estadoPropietario && (
+                                                <div
+                                                    className={`${styles.ownerSearchMessage} ${
+                                                        tipoEstadoPropietario === "encontrado"
+                                                            ? styles.ownerFound
+                                                            : tipoEstadoPropietario === "nuevo"
+                                                                ? styles.ownerNew
+                                                                : styles.ownerError
+                                                    }`}
+                                                >
+                                                    <i
+                                                        className={`bi ${
+                                                            tipoEstadoPropietario === "encontrado"
+                                                                ? "bi-check-circle-fill"
+                                                                : tipoEstadoPropietario === "nuevo"
+                                                                    ? "bi-info-circle-fill"
+                                                                    : "bi-exclamation-circle-fill"
+                                                        }`}
+                                                    ></i>
+
+                                                    {estadoPropietario}
+                                                </div>
+                                            )}
+                                        </div>
+
 
                                         <div className="col-md-6">
                                             <label className="form-label">

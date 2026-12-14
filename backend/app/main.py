@@ -16,8 +16,10 @@ from .models.pet import Pet
 # Importar los routers
 from .routers.auth import router as auth_router
 from .routers.pets_register import router as pets_router
+from .routers import owners
 
 
+# Crear la aplicación FastAPI
 app = FastAPI(
     title="Aivory API",
     description="Backend de la plataforma de gestión clínica veterinaria",
@@ -55,9 +57,10 @@ app.mount(
 )
 
 
-# Registrar las rutas de autenticación y pacientes
+# Registrar las rutas
 app.include_router(auth_router)
 app.include_router(pets_router)
+app.include_router(owners.router)
 
 
 # Ruta principal

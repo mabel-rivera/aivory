@@ -1,7 +1,6 @@
-
 from datetime import datetime
 
-from sqlalchemy import String, Integer, DateTime, func
+from sqlalchemy import String, DateTime, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ..database import Base
@@ -10,10 +9,15 @@ from ..database import Base
 class Owner(Base):
     __tablename__ = "propietarios"
 
-    id_propietario: Mapped[int] = mapped_column(
-        Integer,
+    numero_identificacion: Mapped[str] = mapped_column(
+        String(30),
         primary_key=True,
-        autoincrement=True
+        nullable=False
+    )
+
+    tipo_identificacion: Mapped[str] = mapped_column(
+        String(30),
+        nullable=False
     )
 
     nombres: Mapped[str] = mapped_column(
@@ -33,7 +37,7 @@ class Owner(Base):
 
     telefono: Mapped[str] = mapped_column(
         String(20),
-        nullable=False,
+        nullable=False
     )
 
     profesion: Mapped[str | None] = mapped_column(

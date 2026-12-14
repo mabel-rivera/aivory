@@ -1,0 +1,578 @@
+.propietarios {
+    width: 100%;
+    padding: 25px;
+}
+
+/* Parte superior */
+.topActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* Buscador */
+.searchContainer {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    height: 48px;
+    background-color: #ffffff;
+    border: 1px solid #9BD2B0;
+    border-radius: 12px;
+    padding: 0 15px;
+    transition: all 0.2s ease;
+}
+
+.searchContainer:focus-within {
+    border-color: #72ad91;
+    box-shadow: 0 0 0 3px rgba(114, 173, 145, 0.15);
+}
+
+.searchIcon {
+    color: #79a58e;
+    font-size: 17px;
+    margin-right: 12px;
+}
+
+.searchInput {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #244B5A;
+    font-size: 15px;
+}
+
+.searchInput::placeholder {
+    color: #a0aaa5;
+}
+
+.clearButton {
+    border: none;
+    background: transparent;
+    color: #8b9991;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Volver a pacientes */
+.backButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 48px;
+    padding: 0 20px;
+    background: #edf7f0;
+    color: #438363;
+    border: 1px solid #9BD2B0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.backButton:hover {
+    background: #dcefe2;
+    color: #326e50;
+}
+
+/* Encabezado */
+.tableHeader {
+    padding: 20px;
+    color: #244B5A;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Tabla */
+.tableContainer {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e3eee7;
+    border-radius: 16px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(36, 75, 90, 0.05);
+}
+
+.ownerTable {
+    width: 100%;
+    min-width: 850px;
+    margin-bottom: 0;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.ownerTable thead {
+    background-color: #D1E7D8;
+}
+
+.ownerTable th {
+    padding: 17px 20px;
+    color: #244B5A;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ownerTable td {
+    padding: 17px 20px;
+    color: #526a60;
+    font-size: 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf2ee;
+    text-align: center;
+}
+
+.ownerTable tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.ownerTable tbody tr:hover {
+    background-color: #f8fbf9;
+}
+
+.ownerTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Nombre */
+.ownerName {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #244B5A;
+    white-space: nowrap;
+}
+
+.ownerName strong {
+    font-weight: 500;
+}
+
+.ownerIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background-color: #edf7f0;
+    color: #579d81;
+    font-size: 17px;
+}
+
+/* Estado vacío y carga */
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.emptyState > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background-color: #edf7f0;
+    color: #c0d1ca;
+    font-size: 38px;
+}
+
+.emptyState .spinner-border {
+    color: #579d81;
+    margin-bottom: 20px;
+}
+
+.emptyState h5 {
+    margin-bottom: 10px;
+    color: #899b91;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.emptyState p {
+    max-width: 400px;
+    color: #899b91;
+    font-size: 14px;
+}
+
+.retryButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #579d81;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .propietarios {
+        padding: 18px;
+    }
+
+    .tableHeader {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .propietarios {
+        padding: 12px;
+    }
+
+    .topActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .backButton {
+        width: 100%;
+    }
+}
+
+/* Cantidad de mascotas */
+.petCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 48px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #edf7f0;
+    color: #438363;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.petCount i {
+    font-size: 14px;
+}
+
+/* Acciones */
+.actionButtons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.viewButton {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #3996c5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 18px;
+}
+
+.viewButton:hover {
+    background: #e6f4fb;
+}
+
+/* Ventana emergente */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(27, 48, 39, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.modalContent {
+    width: 100%;
+    max-width: 570px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    animation: aparecerModal 0.2s ease;
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Encabezado del modal */
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.modalHeader h5 {
+    color: #244B5A;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.modalHeader p {
+    color: #899b91;
+    font-size: 12px;
+    margin: 0;
+}
+
+.closeModal {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    background: #f2f6f3;
+    color: #72877a;
+    cursor: pointer;
+}
+
+.closeModal:hover {
+    background: #e5eee8;
+    color: #315e43;
+}
+
+/* Contenido del modal */
+.modalBody {
+    padding: 22px 24px;
+}
+
+.ownerModalInfo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 15px;
+    background: #f5f9f6;
+    border-radius: 12px;
+}
+
+.ownerModalInfo > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.ownerModalInfo span {
+    color: #899b91;
+    font-size: 11px;
+}
+
+.ownerModalInfo strong {
+    color: #405b4d;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Encabezado de mascotas */
+.modalPetHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.modalPetHeading strong {
+    color: #405b4d;
+    font-size: 13px;
+}
+
+.modalPetHeading span {
+    color: #438363;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* Lista de mascotas */
+.modalPetList {
+    display: flex;
+    flex-direction: column;
+}
+
+.modalPetItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.modalPetItem:last-child {
+    border-bottom: none;
+}
+
+.modalPetIcon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #edf7f0;
+    color: #579d81;
+    font-size: 19px;
+}
+
+.modalPetData {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.modalPetData strong {
+    color: #244B5A;
+    font-size: 13px;
+}
+
+.modalPetData span {
+    color: #899b91;
+    font-size: 11px;
+}
+
+.petSex {
+    padding: 5px 9px;
+    border-radius: 15px;
+    background: #f0f5fa;
+    color: #6285a8;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* Propietario sin mascotas */
+.noPets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    text-align: center;
+    background: #f8faf9;
+    border-radius: 12px;
+}
+
+.noPets i {
+    margin-bottom: 10px;
+    color: #a5bdb0;
+    font-size: 30px;
+}
+
+.noPets strong {
+    color: #496253;
+    font-size: 13px;
+}
+
+.noPets p {
+    margin: 5px 0 0;
+    color: #929e96;
+    font-size: 11px;
+}
+
+/* Pie del modal */
+.modalFooter {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 24px;
+    border-top: 1px solid #edf2ee;
+}
+
+.modalFooter button {
+    padding: 9px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #579d81;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modalFooter button:hover {
+    background: #438363;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .modalOverlay {
+        padding: 12px;
+    }
+
+    .modalHeader,
+    .modalBody {
+        padding: 17px;
+    }
+
+    .ownerModalInfo {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Botón para visualizar cada mascota */
+.viewPetButton {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #3996c5;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.viewPetButton:hover:not(:disabled) {
+    background-color: #e6f4fb;
+}
+
+.viewPetButton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

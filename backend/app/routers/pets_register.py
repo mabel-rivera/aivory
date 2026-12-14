@@ -27,15 +27,14 @@ router = APIRouter(
 )
 
 
-# Directorio de almacenamiento de fotografías
+# CONFIGURACIÓN DE FOTOGRAFÍAS
+
 DIRECTORIO_IMAGENES = (
     Path(__file__).resolve().parents[2] / "uploads" / "mascotas"
 )
 
 DIRECTORIO_IMAGENES.mkdir(parents=True, exist_ok=True)
 
-
-# Configuración de fotografías
 TAMANO_MAXIMO_IMAGEN = 5 * 1024 * 1024
 
 TIPOS_IMAGEN = {
@@ -44,7 +43,8 @@ TIPOS_IMAGEN = {
 }
 
 
-# Guardar y validar fotografía
+# GUARDAR Y VALIDAR FOTOGRAFÍA
+
 async def guardar_imagen(imagen: UploadFile):
 
     extension = TIPOS_IMAGEN.get(imagen.content_type)
@@ -73,14 +73,14 @@ async def guardar_imagen(imagen: UploadFile):
     return archivo, f"/uploads/mascotas/{nombre_archivo}"
 
 
-# Eliminar una fotografía física de forma segura
+# ELIMINAR FOTOGRAFÍA
+
 def eliminar_imagen(ruta_imagen: str | None):
 
     if not ruta_imagen:
         return
 
     nombre_archivo = Path(ruta_imagen).name
-
     archivo = DIRECTORIO_IMAGENES / nombre_archivo
 
     try:
@@ -88,14 +88,88 @@ def eliminar_imagen(ruta_imagen: str | None):
             archivo.unlink()
 
     except OSError:
-        # No afectar una operación de base de datos
-        # si ocurre un problema al eliminar el archivo.
         pass
 
 
-# =====================================================
+#  VALIDAR Y NORMALIZAR DATOS DEL PROPIETARIO
+
+def normalizar_propietario(
+    tipo_identificacion: str,
+    numero_identificacion: str,
+    nombres: str,
+    apellido: str,
+    direccion: str,
+    telefono: str,
+    profesion: str | None
+):
+
+    tipo_identificacion = tipo_identificacion.strip()
+    numero_identificacion = numero_identificacion.strip()
+    nombres = nombres.strip()
+    apellido = apellido.strip()
+    direccion = direccion.strip()
+    telefono = telefono.strip()
+
+    if not all([
+        tipo_identificacion,
+        numero_identificacion,
+        nombres,
+        apellido,
+        direccion,
+        telefono
+    ]):
+        raise HTTPException(
+            status_code=400,
+            detail="Completa todos los campos obligatorios del propietario."
+        )
+
+    return {
+        "tipo_identificacion": tipo_identificacion,
+        "numero_identificacion": numero_identificacion,
+        "nombres": nombres,
+        "apellidos": apellido,
+        "direccion": direccion,
+        "telefono": telefono,
+        "profesion": profesion.strip() if profesion else None
+    }
+
+
+# CREAR O ACTUALIZAR PROPIETARIO POR IDENTIFICACIÓN
+
+def obtener_o_crear_propietario(datos: dict, db: Session):
+
+    propietario = (
+        db.query(Owner)
+        .filter(
+            Owner.numero_identificacion
+            == datos["numero_identificacion"]
+        )
+        .first()
+    )
+
+    if propietario is None:
+
+        propietario = Owner(**datos)
+
+        db.add(propietario)
+        db.flush()
+
+    else:
+
+        propietario.tipo_identificacion = datos["tipo_identificacion"]
+        propietario.nombres = datos["nombres"]
+        propietario.apellidos = datos["apellidos"]
+        propietario.direccion = datos["direccion"]
+        propietario.telefono = datos["telefono"]
+        propietario.profesion = datos["profesion"]
+
+    return propietario
+
+
 # REGISTRAR PACIENTE
-# =====================================================
+
+
+# REGISTRAR PACIENTE
 
 @router.post(
     "/register",
@@ -103,7 +177,6 @@ def eliminar_imagen(ruta_imagen: str | None):
     status_code=201
 )
 async def registrar_paciente(
-
     nombre: str = Form(...),
     especie: str = Form(...),
     raza: str | None = Form(None),
@@ -122,6 +195,9 @@ async def registrar_paciente(
         alias="fechaIngreso"
     ),
 
+    tipo_identificacion: str = Form(...),
+    numero_identificacion: str = Form(...),
+
     nombres: str = Form(...),
     apellido: str = Form(...),
     direccion: str = Form(...),
@@ -131,10 +207,8 @@ async def registrar_paciente(
     imagen: UploadFile | None = File(None),
 
     db: Session = Depends(get_db)
-
 ):
-
-    archivo_guardado = None
+    ruta_imagen = None
 
     if peso is not None and peso <= 0:
         raise HTTPException(
@@ -143,24 +217,21 @@ async def registrar_paciente(
         )
 
     try:
-
-        # Guardar fotografía si fue seleccionada
-        ruta_imagen = None
-
-        if imagen and imagen.filename:
-            archivo_guardado, ruta_imagen = await guardar_imagen(imagen)
-
-        # Buscar propietario por teléfono
+        # Buscar propietario por su número de identificación.
         propietario = (
             db.query(Owner)
-            .filter(Owner.telefono == telefono)
+            .filter(
+                Owner.numero_identificacion ==
+                numero_identificacion.strip()
+            )
             .first()
         )
 
-        # Crear o actualizar propietario
+        # Crear propietario si todavía no existe.
         if propietario is None:
-
             propietario = Owner(
+                tipo_identificacion=tipo_identificacion,
+                numero_identificacion=numero_identificacion.strip(),
                 nombres=nombres.strip(),
                 apellidos=apellido.strip(),
                 direccion=direccion.strip(),
@@ -172,7 +243,8 @@ async def registrar_paciente(
             db.flush()
 
         else:
-
+            # Actualizar los datos del propietario existente.
+            propietario.tipo_identificacion = tipo_identificacion
             propietario.nombres = nombres.strip()
             propietario.apellidos = apellido.strip()
             propietario.direccion = direccion.strip()
@@ -181,7 +253,11 @@ async def registrar_paciente(
                 profesion.strip() if profesion else None
             )
 
-        # Registrar mascota
+        # Guardar fotografía de la mascota.
+        if imagen and imagen.filename:
+            archivo_guardado, ruta_imagen = await guardar_imagen(imagen)
+
+        # Registrar mascota asociándola por número de identificación.
         paciente = Pet(
             nombre=nombre.strip(),
             especie=especie,
@@ -194,16 +270,14 @@ async def registrar_paciente(
             ),
             fecha_ingreso=fecha_ingreso,
             imagen=ruta_imagen,
-            id_propietario=propietario.id_propietario
+            numero_identificacion=propietario.numero_identificacion
         )
 
         db.add(paciente)
-
         db.commit()
-
         db.refresh(paciente)
 
-        # Consultar mascota incluyendo propietario
+        # Recuperar paciente con sus datos de propietario.
         paciente = (
             db.query(Pet)
             .options(joinedload(Pet.propietario))
@@ -214,34 +288,27 @@ async def registrar_paciente(
         return paciente
 
     except HTTPException:
-
         db.rollback()
 
-        if archivo_guardado:
-            eliminar_imagen(
-                f"/uploads/mascotas/{archivo_guardado.name}"
-            )
+        if ruta_imagen:
+            eliminar_imagen(ruta_imagen)
 
         raise
 
-    except Exception:
-
+    except Exception as error:
         db.rollback()
 
-        if archivo_guardado:
-            eliminar_imagen(
-                f"/uploads/mascotas/{archivo_guardado.name}"
-            )
+        if ruta_imagen:
+            eliminar_imagen(ruta_imagen)
+
+        print(f"Error detallado al registrar paciente: {error}")
 
         raise HTTPException(
             status_code=500,
             detail="Ocurrió un error al registrar el paciente."
         )
 
-
-# =====================================================
 # LISTAR PACIENTES
-# =====================================================
 
 @router.get(
     "/",
@@ -325,6 +392,9 @@ async def actualizar_paciente(
         alias="fechaIngreso"
     ),
 
+    tipo_identificacion: str = Form(...),
+    numero_identificacion: str = Form(...),
+
     nombres: str = Form(...),
     apellido: str = Form(...),
     direccion: str = Form(...),
@@ -364,7 +434,22 @@ async def actualizar_paciente(
                 detail="El peso debe ser mayor que cero."
             )
 
-        propietario = paciente.propietario
+        # Validar datos del propietario
+        datos_propietario = normalizar_propietario(
+            tipo_identificacion,
+            numero_identificacion,
+            nombres,
+            apellido,
+            direccion,
+            telefono,
+            profesion
+        )
+
+        # Buscar o crear propietario por identificación
+        propietario = obtener_o_crear_propietario(
+            datos_propietario,
+            db
+        )
 
         # Actualizar información de la mascota
         paciente.nombre = nombre.strip()
@@ -380,14 +465,9 @@ async def actualizar_paciente(
 
         paciente.fecha_ingreso = fecha_ingreso
 
-        # Actualizar propietario asociado
-        propietario.nombres = nombres.strip()
-        propietario.apellidos = apellido.strip()
-        propietario.direccion = direccion.strip()
-        propietario.telefono = telefono.strip()
-
-        propietario.profesion = (
-            profesion.strip() if profesion else None
+        # Asociar mascota con el propietario correspondiente
+        paciente.numero_identificacion = (
+            propietario.numero_identificacion
         )
 
         # Cambiar fotografía solamente si se seleccionó otra
@@ -413,9 +493,7 @@ async def actualizar_paciente(
         )
 
         # Eliminar fotografía anterior después de confirmar
-        # que la nueva información quedó guardada.
         if ruta_imagen_anterior and archivo_guardado:
-
             eliminar_imagen(ruta_imagen_anterior)
 
         return paciente

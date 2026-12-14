@@ -1,4 +1,3 @@
-
 from datetime import date, datetime
 from decimal import Decimal
 
@@ -70,10 +69,10 @@ class Pet(Base):
         nullable=True
     )
 
-    id_propietario: Mapped[int] = mapped_column(
-        Integer,
+    numero_identificacion: Mapped[str] = mapped_column(
+        String(30),
         ForeignKey(
-            "propietarios.id_propietario",
+            "propietarios.numero_identificacion",
             onupdate="CASCADE",
             ondelete="RESTRICT"
         ),

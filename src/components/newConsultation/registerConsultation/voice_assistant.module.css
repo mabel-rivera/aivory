@@ -1,0 +1,280 @@
+
+/* =========================================
+   CONTENEDOR DEL ASISTENTE
+========================================= */
+
+.assistant {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 12px 10px 20px;
+    color: #203B56;
+}
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    margin-bottom: 13px;
+    border: 5px solid #E2EDF8;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #DCEBFA, #BBD5EF);
+    color: #245FA5;
+    font-size: 48px;
+    box-shadow: 0 5px 18px rgba(36, 95, 165, 0.12);
+}
+
+.assistant h5 {
+    margin: 0 0 20px;
+    color: #203B56;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* =========================================
+   MENSAJE DE LA ASISTENTE
+========================================= */
+
+.message {
+    position: relative;
+    width: 100%;
+    padding: 19px 22px;
+    border: 1px solid #D6E4F1;
+    border-radius: 15px;
+    background: #EFF5FB;
+    color: #315568;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.message::before {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    border-top: 1px solid #D6E4F1;
+    border-left: 1px solid #D6E4F1;
+    background: #EFF5FB;
+    content: "";
+    transform: translateX(-50%) rotate(45deg);
+}
+
+/* =========================================
+   PROGRESO
+========================================= */
+
+.progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin-top: 17px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #F7FAFD;
+    color: #718BA4;
+    font-size: 12px;
+}
+
+.progress strong {
+    color: #286BB5;
+    font-size: 14px;
+}
+
+/* =========================================
+   LISTADO DE SISTEMAS
+========================================= */
+
+.systemList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.systemList span {
+    padding: 11px 13px;
+    border: 1px solid #D6E4F1;
+    border-radius: 9px;
+    background: #F7FAFD;
+    color: #315568;
+    font-size: 13px;
+}
+
+/* =========================================
+   TRANSCRIPCIÓN
+========================================= */
+
+.transcription {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    border-left: 4px solid #4386C5;
+    border-radius: 8px;
+    background: #F4F8FC;
+}
+
+.transcription strong {
+    color: #286BB5;
+    font-size: 12px;
+}
+
+.transcription p {
+    margin: 7px 0 0;
+    color: #315568;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* =========================================
+   BOTÓN DEL MICRÓFONO
+========================================= */
+
+.micButton,
+.stopButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 190px;
+    margin-top: 24px;
+    padding: 14px 23px;
+    border: none;
+    border-radius: 30px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.micButton {
+    background: #286BB5;
+    box-shadow: 0 5px 13px rgba(40, 107, 181, 0.2);
+}
+
+.micButton:hover {
+    background: #174F89;
+    transform: translateY(-2px);
+}
+
+.stopButton {
+    background: #C94E55;
+    animation: listeningPulse 1.5s infinite;
+}
+
+.stopButton:hover {
+    background: #A93640;
+}
+
+.micButton i,
+.stopButton i {
+    font-size: 19px;
+}
+
+
+/* BOTÓN VOLVER A SELECCIÓN */
+
+.backButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    margin-top: 14px;
+    padding: 10px 18px;
+    border: 1px solid #C9D9E8;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #49677F;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.backButton:hover {
+    border-color: #4386C5;
+    background: #EFF5FB;
+    color: #245FA5;
+}
+
+.backButton i {
+    font-size: 15px;
+}
+
+/* =========================================
+   INDICADOR DE ESCUCHA
+========================================= */
+
+@keyframes listeningPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(201, 78, 85, 0.35);
+    }
+
+    70% {
+        box-shadow: 0 0 0 12px rgba(201, 78, 85, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(201, 78, 85, 0);
+    }
+}
+
+/* =========================================
+   MENSAJES Y AYUDA
+========================================= */
+
+.error {
+    width: 100%;
+    margin: 14px 0 0;
+    padding: 11px;
+    border-radius: 8px;
+    background: #FCEBEC;
+    color: #B43C46;
+    font-size: 13px;
+    text-align: center;
+}
+
+.hint {
+    max-width: 450px;
+    margin: 16px 0 0;
+    color: #849BB0;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+    .avatar {
+        width: 85px;
+        height: 85px;
+        font-size: 38px;
+    }
+
+    .systemList {
+        grid-template-columns: 1fr;
+    }
+
+    .message {
+        padding: 15px;
+        font-size: 14px;
+    }
+}

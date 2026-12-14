@@ -1,16 +1,23 @@
 
 import React from "react";
-import { NavLink, useNavigate, useLocation } from "react-router-dom";
-import { Outlet } from "react-router-dom";
+import {
+    NavLink,
+    useNavigate,
+    useLocation,
+    Outlet
+} from "react-router-dom";
+
 import styles from "./sidebar.module.css";
 
 const Sidebar = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    // Obtener los datos del médico que inició sesión
+
+    // Datos del médico
     const nombres = sessionStorage.getItem("aivory_nombres") || "";
     const apellidos = sessionStorage.getItem("aivory_apellidos") || "";
 
+    // Opciones del menú
     const menuItems = [
         { name: "Inicio", path: "/home", icon: "bi-house-door" },
         { name: "Pacientes", path: "/pets", icon: "bi-heart-pulse" },
@@ -21,21 +28,58 @@ const Sidebar = () => {
         { name: "Alertas", path: "/alerts", icon: "bi-bell" }
     ];
 
+    // Detectar la página actual, incluyendo sus rutas internas.
     const currentPage = menuItems.find(
-        item => item.path === location.pathname
-    ) || menuItems[0];
+        (item) =>
+            location.pathname === item.path ||
+            location.pathname.startsWith(`${item.path}/`)
+    ) || (
+        location.pathname === "/owners"
+            ? {
+                name: "Propietarios",
+                path: "/owners",
+                icon: "bi-people"
+            }
+            : menuItems[0]
+    );
 
+    // Asignar tema según el módulo
+    const obtenerTema = () => {
+        switch (currentPage.path) {
+            case "/home":
+            case "/pets":
+                return "greenTheme";
+
+            case "/medicalHistory":
+            case "/new_consultation":
+                return "blueTheme";
+
+            case "/prescriptions":
+                return "purpleTheme";
+
+            case "/hospitalization":
+            case "/alerts":
+                return "beigeTheme";
+
+            default:
+                return "greenTheme";
+        }
+    };
+
+    const temaActual = obtenerTema();
+
+    // Cerrar sesión
     const cerrarSesion = () => {
-    sessionStorage.removeItem("aivory_token");
-    sessionStorage.removeItem("aivory_token_type");
-    sessionStorage.removeItem("aivory_nombres");
-    sessionStorage.removeItem("aivory_apellidos");
+        sessionStorage.removeItem("aivory_token");
+        sessionStorage.removeItem("aivory_token_type");
+        sessionStorage.removeItem("aivory_nombres");
+        sessionStorage.removeItem("aivory_apellidos");
 
-    navigate("/");
-};
+        navigate("/");
+    };
 
     return (
-        <div className={styles.dashboardContainer}>
+        <div className={`${styles.dashboardContainer} ${styles[temaActual]}`}>
 
             {/* MENÚ LATERAL */}
             <aside className={styles.sidebar}>
@@ -49,7 +93,9 @@ const Sidebar = () => {
                 </div>
 
                 <div className={styles.menuContainer}>
-                    <p className={styles.sectionTitle}>MENÚ PRINCIPAL</p>
+                    <p className={styles.sectionTitle}>
+                        MENÚ PRINCIPAL
+                    </p>
 
                     <nav className={styles.navigation}>
                         {menuItems.map((item) => (
@@ -72,7 +118,9 @@ const Sidebar = () => {
 
                 <div className={styles.sidebarBottom}>
                     <div className={styles.textCard}>
-                        <p>Porque su bienestar también es nuestra prioridad</p>
+                        <p>
+                            Porque su bienestar también es nuestra prioridad
+                        </p>
                     </div>
 
                     <button
@@ -91,9 +139,10 @@ const Sidebar = () => {
 
             </aside>
 
-            {/* BARRA SUPERIOR */}
+            {/* CONTENEDOR PRINCIPAL */}
             <div className={styles.mainContainer}>
 
+                {/* BARRA SUPERIOR */}
                 <header className={styles.topbar}>
 
                     <div className={styles.pageInfo}>
@@ -107,9 +156,13 @@ const Sidebar = () => {
                         </div>
                     </div>
 
+                    {/* PERFIL DEL MÉDICO */}
                     <div className={styles.profile}>
                         <div className={styles.profileInfo}>
-                            <strong>Dr. {nombres} {apellidos}</strong>
+                            <strong>
+                                Dr. {nombres} {apellidos}
+                            </strong>
+
                             <span>Médico veterinario</span>
                         </div>
                     </div>
